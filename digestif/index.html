@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Digestif B5">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232f5d8a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23f6c9a8%27/%3E%3C/svg%3E">
+<title>Système digestif – révision test B5</title>
+<style>
+:root{--ink:#1f2430;--mut:#5d6575;--line:#d9dde5;--bg:#f7f6f2;--card:#fff;--acc:#2f5d8a;--ok:#2e7d4f;--ko:#b23b3b;--warn:#a46a00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;color:var(--mut);font-size:.92rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+nav.levels{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav.levels button{flex:1 1 150px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+nav.levels button .n{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+nav.levels button .t{font-weight:600;display:block}
+nav.levels button .s{font-size:.8rem;color:var(--mut)}
+nav.levels button.done{border-color:var(--ok)}
+nav.levels button.done .s{color:var(--ok)}
+nav.levels button.locked{opacity:.55}
+nav.levels button.cur{outline:2px solid var(--acc)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+h2{font-size:1.15rem;margin:0 0 8px}
+h3{font-size:1rem;margin:16px 0 6px}
+.mut{color:var(--mut)}
+.small{font-size:.88rem}
+button.b{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;margin:4px 6px 4px 0}
+button.b.sec{background:#fff;color:var(--acc)}
+button.b:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:#e8ebf0;border-radius:4px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.diagwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){.diagwrap{grid-template-columns:1fr}}
+svg.dg{width:100%;height:auto;background:#fcfcfa;border:1px solid var(--line);border-radius:10px}
+svg.dg .num circle{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+svg.dg .num text{font:bold 12px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+svg.dg .lead{stroke:#444;stroke-width:1;fill:none}
+svg.dg .num.ok circle{fill:#dff1e6;stroke:var(--ok)}
+svg.dg .num.ko circle{fill:#f7e0e0;stroke:var(--ko)}
+ol.ans{padding-left:0;list-style:none;margin:0}
+ol.ans li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+ol.ans li .k{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+ol.ans li .body{flex:1}
+ol.ans input,ol.ans select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.res{font-size:.88rem;margin-top:3px}
+.res.ok{color:var(--ok)}.res.ko{color:var(--ko)}
+.img{color:var(--mut);font-size:.86rem;font-style:italic}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q .opts label{display:block;padding:5px 8px;margin:3px 0;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.q .opts label.ok{border-color:var(--ok);background:#eef8f2}
+.q .opts label.ko{border-color:var(--ko);background:#fbeeee}
+.pill{display:inline-block;font-size:.78rem;border-radius:12px;padding:1px 8px;background:#eef1f6;color:var(--mut);margin-left:6px}
+.pill.ok{background:#e3f3ea;color:var(--ok)}
+table.plan{border-collapse:collapse;width:100%;font-size:.92rem}
+table.plan td,table.plan th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.order button{font:inherit;margin:4px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.order .picked{min-height:40px;border:1px dashed var(--line);border-radius:8px;padding:6px;margin:6px 0}
+.timer{font-weight:700;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warn);padding:6px 10px;background:#fff8ea;font-size:.9rem;margin:8px 0}
+footer{max-width:900px;margin:0 auto;padding:10px 16px 40px;color:var(--mut);font-size:.82rem}
+@media print{
+  header,nav.levels,.noprint,button{display:none!important}
+  body{background:#fff}
+  section.card{border:none;break-inside:avoid;page-break-inside:avoid}
+  .printpage{page-break-after:always}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Système digestif : révision du test B5</h1>
+  <p>CFC ASSC, module B5, cahier 3, pages 62 à 72. Séances courtes. Tu montes d'un niveau quand tu as validé le précédent ; au niveau 5, tu es prête.</p>
+</header>
+<main>
+  <nav class="levels" id="levels"></nav>
+  <div id="view"></div>
+</main>
+<footer class="noprint">
+  Ta progression est enregistrée sur cet appareil uniquement (rien n'est envoyé). Pour la garder en changeant d'appareil :
+  <button class="b sec" id="exp">Exporter ma progression</button>
+  <button class="b sec" id="imp">Importer</button>
+  <button class="b sec" id="prt">Imprimer les schémas vierges et le corrigé</button>
+  <button class="b sec" id="prev">Aperçu de tout (sans valider)</button>
+</footer>
+
+<script>
+/* ---------- Données : schémas redessinés (simplifiés) ---------- */
+const NUM = (x,y,px,py)=>({x,y,px,py});
+const DIAGS = [
+{id:'f31', fig:'Fig. 31', title:'L\'appareil digestif', why:'quand une personne mange mal ou digère mal, savoir où se trouve chaque organe aide à comprendre ce qu\'elle ressent et à bien le transmettre.',
+ svg:`
+ <circle cx="210" cy="30" r="24" fill="#f6dcc8" stroke="#c9a38a"/>
+ <path d="M210 54 Q212 85 226 122" stroke="#e8a090" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <path d="M115 122 Q140 98 232 108 Q246 124 218 140 Q165 152 118 142 Z" fill="#9c4a3a" stroke="#6e2f24"/>
+ <ellipse cx="192" cy="146" rx="9" ry="6" fill="#8fb34a" stroke="#5e7d2c"/>
+ <path d="M222 118 Q278 102 288 135 Q290 168 250 172 Q232 166 244 150 Q254 136 226 131 Z" fill="#e58b7a" stroke="#a8554a"/>
+ <path d="M196 166 Q240 156 282 167 Q284 177 240 178 Q214 179 196 173 Z" fill="#f2c64a" stroke="#b8902a"/>
+ <path d="M140 250 L140 186 L292 186 L292 252 Q285 270 252 272 L216 272" stroke="#d77a6a" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M168 205 q12 -10 24 0 t24 0 t24 0 t20 0 M168 222 q12 -10 24 0 t24 0 t24 0 t20 0 M168 239 q12 -10 24 0 t24 0 t24 0 t20 0 M180 255 q12 -8 24 0 t24 0 t24 0" stroke="#f0a090" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <circle cx="140" cy="258" r="11" fill="#d77a6a"/>
+ <path d="M140 268 Q142 280 152 286" stroke="#d77a6a" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M216 272 L216 290" stroke="#c8685a" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="216" cy="295" r="3.5" fill="#6e2f24"/>`,
+ minMem:9, pts:[NUM(217,90,330,60),NUM(150,125,40,95),NUM(192,146,40,145),NUM(266,140,375,115),NUM(258,171,380,160),NUM(292,222,385,210),NUM(216,222,45,205),NUM(140,258,40,255),NUM(150,284,95,280),NUM(216,281,300,266),NUM(216,295,262,286)],
+ ans:[
+  {a:'Œsophage',alt:['oesophage','esophage'],img:'le tapis roulant qui descend le bol vers l\'estomac'},
+  {a:'Foie',img:'le plus gros organe du ventre, à droite de la personne (à gauche sur le schéma) : usine, entrepôt et station d\'épuration'},
+  {a:'Vésicule biliaire',alt:['vesicule','vesicule biliaire'],img:'la petite poche verte sous le foie, liée à la bile'},
+  {a:'Estomac',img:'la bétonnière acide : stocke et commence la digestion'},
+  {a:'Pancréas',alt:['pancreas'],img:'la glande allongée derrière l\'estomac'},
+  {a:'Côlon',alt:['colon','gros intestin'],img:'le cadre autour de l\'intestin grêle : l\'essoreuse qui reprend l\'eau'},
+  {a:'Intestin grêle',alt:['intestin grele','grele'],img:'les longues boucles au centre : le guichet d\'absorption'},
+  {a:'Caecum',alt:['cecum','caecum','cæcum'],img:'le début du gros intestin, en bas à droite de la personne'},
+  {a:'Appendice',img:'le petit doigt accroché au caecum'},
+  {a:'Rectum',img:'la fin du gros intestin, juste avant l\'anus'},
+  {a:'Anus',img:'la sortie'}
+ ]},
+{id:'gl', fig:'Fig. 31', title:'La bouche et les glandes salivaires', why:'une personne qui a la bouche sèche avale moins bien : la salive manque pour humidifier les aliments.',
+ svg:`
+ <path d="M262 40 Q180 30 152 88 L136 120 L150 128 L142 150 Q150 166 160 170 L156 190 Q172 216 216 216 L232 262 L302 262 L302 122 Q302 52 262 40 Z" fill="#f6dcc8" stroke="#c9a38a" stroke-width="2"/>
+ <ellipse cx="282" cy="128" rx="10" ry="18" fill="#efc8b0" stroke="#c9a38a"/>
+ <path d="M146 150 L206 150 Q214 172 200 178 L150 172 Z" fill="#b8453a"/>
+ <g fill="#fff" stroke="#999"><rect x="152" y="150" width="7" height="7"/><rect x="160" y="150" width="7" height="7"/><rect x="168" y="150" width="7" height="7"/><rect x="176" y="150" width="7" height="7"/><rect x="184" y="150" width="7" height="7"/></g>
+ <ellipse cx="184" cy="166" rx="22" ry="7" fill="#e88a8a" stroke="#b05a5a"/>
+ <ellipse cx="256" cy="142" rx="13" ry="22" fill="#f4c542" stroke="#b8902a"/>
+ <ellipse cx="190" cy="184" rx="12" ry="5" fill="#f4c542" stroke="#b8902a"/>
+ <ellipse cx="218" cy="204" rx="16" ry="8" fill="#f4c542" stroke="#b8902a"/>`,
+ pts:[NUM(256,142,365,105),NUM(190,184,60,235),NUM(218,204,335,245),NUM(170,153,60,115),NUM(184,166,60,170)],
+ ans:[
+  {a:'Glande parotide',alt:['parotide','glandes parotides'],img:'para = à côté, oto = oreille : devant l\'oreille'},
+  {a:'Glande sublinguale',alt:['sublinguale','sub linguale','glande sub linguale'],img:'sub = sous, lingua = langue : sous la langue'},
+  {a:'Glande sous-maxillaire',alt:['sous maxillaire','glande sous maxillaire','sousmaxillaire','submandibulaire'],img:'sous la mâchoire (le maxillaire)'},
+  {a:'Dents',alt:['dent'],img:'le broyeur : mastication'},
+  {a:'Langue',img:'elle mélange et pousse le bol vers l\'arrière'}
+ ]},
+{id:'dg', fig:'Déglutition', title:'Avaler sans fausse route', why:'quand l\'épiglotte ferme mal, les aliments vont vers les poumons : c\'est la fausse route (toux en mangeant).',
+ svg:`
+ <path d="M262 30 Q180 22 150 80 L134 112 L148 120 L140 146 Q148 162 158 166 L154 186 Q170 210 214 212 L214 296 L300 296 L300 112 Q300 42 262 30 Z" fill="#f6dcc8" stroke="#c9a38a" stroke-width="2"/>
+ <path d="M150 96 L238 92 L238 112 L146 114 Z" fill="#fbe3dc" stroke="#d9a090"/>
+ <path d="M150 136 L214 136 L216 156 L150 158 Z" fill="#fbe3dc" stroke="#d9a090"/>
+ <path d="M148 125 L214 125" stroke="#c9a38a" stroke-width="6" stroke-linecap="round"/>
+ <path d="M214 125 Q232 126 240 142" stroke="#c96f6f" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <rect x="236" y="92" width="26" height="112" rx="8" fill="#f4c0b5" stroke="#c98a7a"/>
+ <rect x="216" y="208" width="22" height="88" fill="#e9eef5" stroke="#8a9bb3"/>
+ <g stroke="#8a9bb3"><path d="M216 222 H238 M216 236 H238 M216 250 H238 M216 264 H238 M216 278 H238"/></g>
+ <rect x="244" y="208" width="20" height="88" fill="#e9a090" stroke="#b56a5a"/>
+ <path d="M226 210 Q228 194 240 188" stroke="#b35a4a" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+ pts:[NUM(232,133,345,70),NUM(249,150,365,150),NUM(232,196,95,190),NUM(227,255,95,255),NUM(254,255,365,250)],
+ ans:[
+  {a:'Palais mou',alt:['voile du palais'],img:'la porte du nez : il se relève et ferme le nez'},
+  {a:'Pharynx',img:'le carrefour commun à l\'air et aux aliments'},
+  {a:'Épiglotte',alt:['epiglotte'],img:'le couvercle qui se rabat sur la trachée'},
+  {a:'Trachée',alt:['trachee'],img:'devant : le tuyau de l\'air, avec ses anneaux'},
+  {a:'Œsophage',alt:['oesophage','esophage'],img:'derrière : le tuyau des aliments'}
+ ]},
+{id:'mu', fig:'Muqueuse', title:'La muqueuse de l\'intestin grêle', why:'c\'est ici que les nutriments, les vitamines et une grande partie de l\'eau passent dans le sang.',
+ svg:`
+ <rect x="20" y="110" width="120" height="90" rx="10" fill="#f6c7bd" stroke="#b56a5a"/>
+ <path d="M25 130 Q40 118 55 130 T85 130 T115 130 T135 130 M25 180 Q40 192 55 180 T85 180 T115 180 T135 180" stroke="#b56a5a" stroke-width="3" fill="none"/>
+ <path d="M150 155 L290 155" stroke="#b56a5a" stroke-width="2"/>
+ <g fill="#f6c7bd" stroke="#b56a5a"><path d="M158 155 L158 118 Q166 104 174 118 L174 155"/><path d="M182 155 L182 112 Q190 98 198 112 L198 155"/><path d="M206 155 L206 116 Q214 102 222 116 L222 155"/><path d="M230 155 L230 110 Q238 96 246 110 L246 155"/><path d="M254 155 L254 118 Q262 104 270 118 L270 155"/></g>
+ <rect x="305" y="120" width="90" height="80" fill="#fbe1d9" stroke="#b56a5a"/>
+ <circle cx="350" cy="168" r="10" fill="#b56a5a"/>
+ <g stroke="#b56a5a" stroke-width="2"><path d="M310 120 V108 M318 120 V108 M326 120 V108 M334 120 V108 M342 120 V108 M350 120 V108 M358 120 V108 M366 120 V108 M374 120 V108 M382 120 V108 M390 120 V108"/></g>
+ <path d="M140 150 L150 150 M290 150 L300 150" stroke="#999" stroke-dasharray="3 3"/>
+ <text x="80" y="225" font-size="11" text-anchor="middle" fill="#666">vue × 1</text><text x="220" y="225" font-size="11" text-anchor="middle" fill="#666">zoom</text><text x="350" y="225" font-size="11" text-anchor="middle" fill="#666">gros zoom</text>`,
+ pts:[NUM(40,124,70,60),NUM(214,128,214,60),NUM(358,110,360,60),NUM(340,185,300,262)],
+ ans:[
+  {a:'Plis circulaires',alt:['plis','pli circulaire','plis de la muqueuse'],img:'les plis de la serviette éponge'},
+  {a:'Villosités',alt:['villosite','villosites','villosités intestinales'],img:'les petits doigts sur chaque pli'},
+  {a:'Microvillosités',alt:['microvillosite','microvillosites','micro villosites'],img:'la brosse sur chaque cellule'},
+  {a:'Cellule de la muqueuse',alt:['cellule','cellules de la muqueuse','cellule intestinale'],img:'elle fait passer les nutriments dans le sang'}
+ ]}
+];
+
+/* ---------- Questions ---------- */
+const Q1 = [
+ ['Le tube digestif, dans l\'ordre :',['bouche, œsophage, estomac, intestin grêle, gros intestin (côlon, rectum), anus','bouche, estomac, œsophage, intestin grêle, gros intestin, rectum, anus','bouche, œsophage, estomac, gros intestin, intestin grêle, rectum, anus']],
+ ['Lequel N\'EST PAS une glande ou un organe annexe ?',['l\'œsophage','le foie','le pancréas','la vésicule biliaire']],
+ ['Les 3 glandes salivaires sont :',['parotide, sublinguale, sous-maxillaire','parotide, thyroïde, sublinguale','pancréas, parotide, foie']],
+ ['La digestion des glucides commence :',['dans la bouche, grâce à la salive','dans l\'estomac','dans le gros intestin']],
+ ['Les 3 fonctions de la salive :',['humidifier, prédigérer, désinfecter les aliments','neutraliser l\'acide, émulsionner les graisses, absorber l\'eau','produire l\'insuline, stocker le fer, former les selles']],
+ ['Le péristaltisme, c\'est :',['la propulsion des aliments par ondes de contraction et de relâchement des muscles lisses','l\'absorption des nutriments dans le sang','la production de la bile']],
+ ['Le suc gastrique est composé de :',['acide chlorhydrique + pepsine','bile + insuline','salive + glucagon']],
+ ['La pepsine sert à dégrader :',['les protéines','les graisses','les glucides']],
+ ['Ce qui protège l\'estomac de son propre acide :',['la barrière muqueuse (couche de mucus)','la bile','la flore intestinale']],
+ ['La bile est produite par :',['le foie','l\'estomac','le pancréas']],
+ ['Dans l\'intestin, la bile :',['émulsionne les graisses','digère les protéines','produit de l\'insuline']],
+ ['Le pancréas endocrine :',['sécrète l\'insuline et le glucagon directement dans le sang','déverse le suc pancréatique dans le duodénum','produit la bile']],
+ ['L\'acidité du bol alimentaire est neutralisée dans :',['le duodénum (bile + suc pancréatique)','l\'estomac','le rectum']],
+ ['Les nutriments passent dans le sang surtout dans :',['le jéjunum et l\'iléon (intestin grêle)','l\'estomac','le rectum']],
+ ['Le rôle du gros intestin :',['absorber l\'eau et former les selles','digérer les protéines','produire la bile']],
+ ['La flore intestinale (microbiote) :',['l\'ensemble des bactéries de l\'intestin, un composant sain du système immunitaire','une infection de l\'intestin à soigner','la couche de mucus de l\'estomac']]
+];
+const Q4 = [
+ ['Pendant la déglutition, le palais mou :',['se relève et ferme le nez','se rabat sur la trachée','pousse le bol dans l\'estomac']],
+ ['Pendant la déglutition, l\'épiglotte :',['se rabat et ferme la trachée','ferme le nez','ouvre l\'estomac']],
+ ['Les voies respiratoires supérieures :',['nez, pharynx, larynx','trachée, bronches, poumons','nez, trachée, poumons']],
+ ['Les voies respiratoires inférieures :',['trachée, bronches, poumons','nez, pharynx, larynx','pharynx, larynx, trachée']],
+ ['Les plis, villosités et microvillosités de l\'intestin grêle servent à :',['augmenter la surface pour mieux absorber','protéger la muqueuse de l\'acide','fabriquer le mucus']],
+ ['La surface de la muqueuse de l\'intestin grêle est d\'environ :',['200 m²','2 m²','20 m²']],
+ ['Dans l\'intestin grêle sont absorbés :',['les vitamines, les sels minéraux et deux tiers de l\'eau','seulement l\'eau','seulement les graisses']],
+ ['Le pancréas exocrine :',['produit le suc pancréatique (enzymes pour lipides, glucides, protéines) versé dans le duodénum','sécrète l\'insuline dans le sang','stocke la bile']],
+ ['Laquelle N\'EST PAS une fonction du foie ?',['produire l\'insuline','produire la bile','stocker vitamines, fer et glucose','détoxifier le sang']],
+ ['Le suc gastrique :',['fluidifie et désinfecte les aliments et les prépare pour l\'intestin grêle','absorbe les nutriments','forme les selles']],
+ ['La bile neutralise :',['l\'acidité du bol alimentaire','les vitamines','la salive']],
+ ['Le péristaltisme est assuré par :',['la musculature lisse des parois du tube digestif','les muscles volontaires du ventre','la langue seulement']]
+];
+const ORDER = ['Bouche','Œsophage','Estomac','Duodénum','Jéjunum et iléon','Gros intestin','Rectum','Anus'];
+const ORDER_WHAT = ['mastication + salive (début de la digestion des glucides)','le bol est poussé vers l\'estomac','stockage et début de la digestion','l\'acidité est neutralisée (bile + suc pancréatique)','absorption des nutriments dans le sang','absorption de l\'eau, formation des selles','les selles sont conduites vers l\'anus','évacuation des selles'];
+const EXPLAIN = [
+ {q:'Explique le péristaltisme.',k:['Propulsion des aliments','par ondes de contraction et de relâchement','grâce à la musculature lisse des parois du tube digestif']},
+ {q:'La muqueuse de l\'intestin grêle : fonction et particularité.',k:['Fonction : digestion et absorption des nutriments et de l\'eau','Particularité : plis, villosités, microvillosités','Surface d\'environ 200 m² pour mieux absorber']},
+ {q:'Les 3 fonctions de la bile.',k:['Neutralise l\'acidité du bol alimentaire','Émulsionne les graisses dans l\'intestin','Élimine les substances nocives prélevées par le foie dans le sang']},
+ {q:'Le suc gastrique : composition et fonction.',k:['Acide chlorhydrique très puissant + pepsine','Pepsine : dégrade les protéines','Fluidifie et désinfecte, prépare pour l\'intestin grêle','Barrière muqueuse (mucus) qui protège l\'estomac de l\'acide']},
+ {q:'Les fonctions du pancréas.',k:['Exocrine : suc pancréatique, enzymes pour lipides, glucides, protéines','versé dans le duodénum par le canal pancréatique','Endocrine : insuline et glucagon directement dans le sang']},
+ {q:'L\'absorption dans l\'intestin grêle.',k:['Vitamines, sels minéraux et deux tiers de l\'eau sont absorbés','Il faut une très grande surface : seul le contact avec la muqueuse permet l\'absorption','Les cellules de la muqueuse font passer dans le sang','Plis circulaires pour agrandir la surface']},
+ {q:'Qu\'est-ce que la flore intestinale ?',k:['L\'ensemble des bactéries de l\'intestin (microbiote)','Un composant naturel, sain et important','du système immunitaire']},
+ {q:'Les 6 fonctions du foie.',k:['Produire la bile (digérer les graisses)','Stocker vitamines, fer, glucose','Détoxifier le sang','Transformer les nutriments','Fabriquer des protéines','Transformer et éliminer certains déchets']},
+ {q:'Les 3 fonctions de la salive.',k:['Humidifie les aliments pour faciliter la déglutition','Facilite la prédigestion (début de la digestion des glucides)','Contribue à désinfecter les aliments']},
+ {q:'Que se passe-t-il pendant la déglutition ?',k:['Le palais mou se relève et ferme le nez','L\'épiglotte se rabat et ferme la trachée','Le bol va dans l\'œsophage, pas dans les poumons']}
+];
+const CASES = [
+ {q:'Mme D. tousse souvent pendant les repas. Quelle structure ferme mal ? Quel est le risque ? Que fais-tu ?',k:['L\'épiglotte ne ferme pas bien la trachée : fausse route','Risque que les aliments aillent dans les poumons','Bien assise, petites bouchées, calme pendant le repas (complément)','Le signaler à l\'équipe']},
+ {q:'M. K. a la bouche très sèche. Quelles conséquences sur la digestion ?',k:['Les aliments sont moins humidifiés : avaler devient difficile','La prédigestion des glucides est réduite','La désinfection des aliments est moindre','Proposer à boire, soins de bouche (complément), signaler']},
+ {q:'Un client n\'a plus de vésicule biliaire et digère mal les repas gras. Pourquoi ?',k:['La bile émulsionne les graisses','La vésicule stocke la bile produite par le foie (complément)','Les repas gras sont moins bien digérés','Le signaler ; l\'adaptation des repas se décide avec l\'équipe (complément)']},
+ {q:'Une cliente est diabétique. Quel organe est concerné et quelle fonction ?',k:['Le pancréas','Sa fonction endocrine : insuline et glucagon dans le sang','Ces hormones règlent le sucre dans le sang (complément)','Respecter les horaires des repas et signaler un malaise (complément)']},
+ {q:'M. P. a une forte diarrhée. Quelle partie du tube digestif ne fait plus bien son travail ? Quel risque ?',k:['Le gros intestin absorbe moins l\'eau','Les selles restent liquides','Risque de déshydratation (complément)','Proposer à boire (complément), surveiller, signaler']},
+ {q:'Un client alité depuis longtemps est constipé. Quel mécanisme est ralenti ?',k:['Le péristaltisme (ondes de contraction des muscles lisses)','L\'immobilité le ralentit (complément)','Bouger si possible, boire (complément)','Le signaler']},
+ {q:'Une cliente sous antibiotiques a des troubles digestifs. Quel lien possible ?',k:['La flore intestinale (bactéries de l\'intestin) peut être perturbée (complément)','La flore fait partie du système immunitaire','Le signaler à l\'équipe']}
+];
+
+/* ---------- État ---------- */
+const KEY='sd_b5_v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.diag=S.diag||{}; S.quiz=S.quiz||{}; S.cases=S.cases||{}; S.exam=S.exam||[]; S.order=S.order||[]; S.expl=S.expl||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=arr=>[...new Set(arr.map(r=>r.d))];
+
+/* ---------- Correction souple ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[()'’\-.,;:]/g,' ').replace(/\b(le|la|les|l|un|une|des|du|de)\b/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function best(x,item){return Math.min(...[item.a,...(item.alt||[])].map(c=>lev(norm(c),x)))}
+function isOk(input,item,sibs){const x=norm(input);if(!x)return false;const cands=[item.a,...(item.alt||[])].map(norm);if(cands.includes(x))return true;const others=(sibs||[]).filter(o=>o!==item);if(others.some(o=>[o.a,...(o.alt||[])].map(norm).includes(x)))return false;const mine=best(x,item);if(others.some(o=>best(x,o)<=mine))return false;return cands.some(c=>{const tol=c.length>=10?2:c.length>=6?1:0;return lev(c,x)<=tol})}
+
+let timerId=null;
+/* ---------- Niveaux ---------- */
+const need=n=>Math.ceil(n*0.9);
+const goalOf=(d,n)=>d.minMem?Math.min(d.minMem,n):need(n);
+const EXAM_DEFAULT='2026-12-10';
+function examDays(){const e=S.examDate||EXAM_DEFAULT;const t=new Date(today()+'T00:00');return Math.round((new Date(e+'T00:00')-t)/864e5)}
+function express(){const d=examDays();return d>=0&&d<=1}
+function gapH(){const d=examDays();return (d>=0&&d<=2)?2:20}
+function gapTxt(){return gapH()===3?'deux passages à au moins 2 heures d\'écart (par exemple ce soir, puis juste avant de dormir)':'deux passages à un jour d\'écart'}
+function sess(arr){const g=gapH()*3600e3;const ts=arr.map(r=>r.ts||Date.parse(r.d+'T12:00')).sort((a,b)=>a-b);let c=0,last=-Infinity;ts.forEach(t=>{if(t-last>=g){c++;last=t}});return c}
+function lv(){
+ const r={};
+ const q1=S.quiz.L1||[]; r[1]=q1.some(x=>x.s>=15);
+ r[2]=r[1]&&DIAGS.every(d=>(S.diag[d.id]?.bank||[]).some(x=>x.s>=x.t-1))&&S.order.some(x=>x.ok);
+ r[3]=r[2]&&DIAGS.every(d=>sess((S.diag[d.id]?.mem||[]).filter(x=>x.s>=goalOf(d,x.t)))>=2);
+ r[4]=r[3]&&sess((S.quiz.L4||[]).filter(x=>x.s>=10))>=(express()?1:2)&&Object.keys(S.expl||{}).length>=EXPLAIN.length;
+ r[5]=r[4]&&Object.keys(S.cases).length>=CASES.length&&S.exam.some(x=>x.s>=16);
+ return r;
+}
+const LEVELS=[
+ {n:1,t:'Repères',goal:'Le vocabulaire de base',rule:'15/16 au quiz'},
+ {n:2,t:'Schémas guidés',goal:'Placer les mots avec une liste',rule:'chaque schéma : au plus 1 erreur + le trajet du bol'},
+ {n:3,t:'De mémoire',goal:'Écrire les mots sans aide',rule:'chaque schéma : 90 %, deux passages espacés'},
+ {n:4,t:'Comprendre et expliquer',goal:'Les « être capable d\'expliquer » du test',rule:'10/12 deux passages espacés + les 10 explications'},
+ {n:5,t:'Prête pour le test',goal:'Cas de soins et examen blanc',rule:'7 cas + 16/20 à l\'examen blanc'}
+];
+let cur=0; // 0 = accueil
+
+function renderNav(){
+ const r=lv(); const el=document.getElementById('levels'); el.innerHTML='';
+ const home=document.createElement('button'); home.innerHTML='<span class="n">Départ</span><span class="t">Accueil et plan</span><span class="s">date d\'examen, méthode</span>';
+ if(cur===0)home.classList.add('cur'); home.onclick=()=>{cur=0;render()}; el.appendChild(home);
+ LEVELS.forEach(L=>{const b=document.createElement('button');const open=L.n===1||r[L.n-1]||S.preview||express();
+  b.innerHTML=`<span class="n">Niveau ${L.n}</span><span class="t">${L.t}</span><span class="s">${r[L.n]?'Validé':open?L.rule:'Se débloque après le niveau '+(L.n-1)}</span>`;
+  if(r[L.n])b.classList.add('done'); if(!open)b.classList.add('locked'); if(cur===L.n)b.classList.add('cur');
+  b.onclick=()=>{if(!open)return;cur=L.n;render()}; el.appendChild(b)});
+}
+
+/* ---------- Vues ---------- */
+const V=()=>document.getElementById('view');
+function render(){clearInterval(timerId);renderNav();({0:home,1:lvl1,2:()=>lvlDiag(2),3:()=>lvlDiag(3),4:lvl4,5:lvl5})[cur]();window.scrollTo(0,0)}
+
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+const fmt=d=>d.toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'});
+function home(){
+ const r=lv(); const done=Object.values(r).filter(Boolean).length;
+ const start=S.start||today();
+ const ed=examDays();
+ let planHtml;
+ if(ed>=0&&ed<=2){
+  const rows=[['Ce soir, 40 min','Niveau 1, puis niveau 2 (les 4 schémas et le trajet du bol). Ensuite, lis une fois les 10 explications du niveau 4'],['Juste avant de dormir, 15 min','Niveau 3 : premier passage de mémoire. Puis 5 explications à voix haute'],['Demain matin, 20 min','Niveau 3 : deuxième passage. Les 5 autres explications à voix haute. Le quiz du niveau 4'],['Bonus, si tu as le temps','Niveau 5 : cas de soins et examen blanc (25 min)']];
+  planHtml=`<p class="note">Ton test est ${ed===0?'aujourd\'hui':ed===1?'demain':'dans 2 jours'} : plan express, tous les niveaux sont ouverts. Le sommeil entre deux passages aide beaucoup à retenir.</p><table class="plan"><tr><th>Quand</th><th>Quoi</th></tr>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
+ }else{
+  let plan=[[0,'Niveau 1 + niveau 2 (schémas guidés et trajet du bol), 20 à 25 min'],[1,'5 min : schémas d\'hier de mémoire. Puis niveau 3, premier passage'],[3,'Niveau 3 deuxième passage, dans le désordre (15 min)'],[5,'Seulement ce qui était faux (5 min, au téléphone)'],[7,'Niveau 4 : quiz + explications à voix haute à un proche'],[10,'Niveau 4 deuxième passage + niveau 5 : cas de soins et examen blanc']];
+  if(ed>2&&ed<11){let prev=-1;plan=plan.map(([d,t])=>{let x=Math.round(d*(ed-1)/10);if(ed>=6&&x<=prev)x=prev+1;prev=x;return [x,t]})}
+  planHtml=`<table class="plan"><tr><th>Quand</th><th>Quoi</th></tr>${plan.map(([d,t])=>`<tr><td>${fmt(addDays(start,d))}</td><td>${t}</td></tr>`).join('')}</table>`;
+ }
+ const ESS=[['Le trajet du bol alimentaire',2],['Les 10 explications à voix haute (priorité n° 1)',4],['L\'appareil digestif et les glandes salivaires de mémoire',3],['Le quiz du niveau 4',4]];S.ess=S.ess||{};
+ const essDone=ESS.every((_,i)=>S.ess[i]);
+ const essCard=express()?`<section class="card"><h2>L'essentiel pour ${ed===0?'aujourd\'hui':'demain'}</h2><p class="small">Si tu n'as pas le temps de tout faire, fais ces 4 choses. Coche quand c'est fait.</p>${ESS.map(([t,l],i)=>`<p><label><input type="checkbox" data-ess="${i}" ${S.ess[i]?'checked':''}> ${t}</label> <button class="b sec" style="padding:2px 10px;font-size:.85rem" onclick="cur=${l};render()">y aller</button></p>`).join('')}${essDone?'<p class="res ok"><b>L\'essentiel est fait : tu es prête pour le test.</b></p>':''}</section>`:'';
+ V().innerHTML=essCard+`
+ <section class="card"><h2>Système digestif : test du ${new Date((S.examDate||EXAM_DEFAULT)+'T00:00').toLocaleDateString('fr-CH',{day:'numeric',month:'long'})}</h2>
+  <p>Ce cours suit exactement les objectifs donnés par ta formatrice (module B5 « Soutenir les clients pour leur alimentation », cahier 3, pages 62 à 72) : l'anatomie, le trajet du bol alimentaire, la déglutition, la salive, et tout ce qu'il faut être capable d'expliquer. Même méthode que pour le système nerveux : <b>tu essaies d'abord de mémoire, puis tu corriges</b>.</p>
+  <div class="bar"><i style="width:${done*20}%"></i></div><p class="small mut">${done} niveau(x) validé(s) sur 5. ${express()?'Pour demain, l\'essentiel ci-dessus suffit ; les niveaux complets servent aussi pour réviser plus tard.':'Quand le niveau 5 est validé, tu es prête pour le test.'}</p>
+  <p><label>Date du test : <input type="date" id="exd" value="${S.examDate||EXAM_DEFAULT}"></label></p>
+  <button class="b" onclick="cur=1;render()">Commencer le niveau 1</button>
+ </section>
+ <section class="card"><h2>Mon plan de révision</h2>${planHtml}
+  <p class="small mut">Un minuteur, le téléphone en mode silencieux, et c'est parti. Si tu rates un créneau, tu reprends au suivant : rien n'est perdu.</p>
+ </section>
+ <section class="card"><h2>Les images à garder en tête</h2>
+  <ol>
+   <li><b>La chaîne de traitement.</b> Bouche = le broyeur (mastication + salive). Œsophage = le tapis roulant. Estomac = la bétonnière acide. Duodénum = la station de neutralisation (bile + suc pancréatique). Jéjunum et iléon = le guichet où les nutriments passent dans le sang. Gros intestin = l'essoreuse qui reprend l'eau. Rectum puis anus = l'évacuation des selles. Anus = la sortie.</li>
+   <li><b>Salive : H-P-D.</b> Humidifier, Prédigérer (les glucides), Désinfecter.</li>
+   <li><b>Les glandes salivaires par leur nom.</b> Parotide = à côté de l'oreille. Sublinguale = sous la langue. Sous-maxillaire = sous la mâchoire.</li>
+   <li><b>Avaler.</b> Le palais mou = la porte du nez (il se relève). L'épiglotte = le couvercle de la trachée (elle se rabat). Résultat : le bol va dans l'œsophage, pas dans les poumons.</li>
+   <li><b>Suc gastrique = acide + Pepsine.</b> P comme Protéines. Le mucus est l'imperméable de l'estomac.</li>
+   <li><b>La bile = le liquide vaisselle.</b> Elle casse le gras (émulsionne), calme l'acide (neutralise) et emporte les déchets du foie.</li>
+   <li><b>Le pancréas a deux portes.</b> EXOcrine = il verse vers l'intestin (suc pancréatique dans le duodénum). ENDOcrine = il verse DEDANS le sang (insuline, glucagon).</li>
+   <li><b>La serviette éponge.</b> Plis, puis villosités, puis microvillosités : environ 200 m², pour absorber au maximum.</li>
+   <li><b>Le foie = usine + entrepôt + station d'épuration.</b> Il produit la bile et des protéines, stocke (vitamines, fer, glucose), détoxifie le sang, transforme les nutriments et élimine des déchets.</li>
+  </ol>
+ </section>
+ <section class="card"><h2>Ce que couvre ce cours</h2>
+  <p class="small">Uniquement les objectifs du test donnés par ta formatrice. Le schéma de l'appareil digestif reprend la figure 31 jointe aux objectifs (caecum et appendice compris). Le schéma de la déglutition, celui de la muqueuse, les dents et la langue sont des repères ajoutés. Les phrases marquées « complément » dépassent les objectifs.</p>
+ </section>`;
+ document.querySelectorAll('[data-ess]').forEach(c=>c.onchange=()=>{S.ess[c.dataset.ess]=c.checked;save();render()});
+ document.getElementById('exd').onchange=e=>{S.examDate=e.target.value;if(!S.start)S.start=today();save();render()};
+ if(!S.start){S.start=today();save()}
+}
+
+function quizBlock(bank,key,passMsg,onDone){
+ const items=shuffle(bank.map((q,i)=>({q:q[0],opts:shuffle(q[1].map((o,j)=>({o,ok:j===0}))),i})));
+ const wrap=document.createElement('div');
+ items.forEach((it,n)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<div><b>${n+1}.</b> ${it.q}</div><div class="opts">${it.opts.map((o,j)=>`<label><input type="radio" name="${key}${n}" value="${j}"> ${o.o}</label>`).join('')}</div>`;wrap.appendChild(d)});
+ const btn=document.createElement('button');btn.className='b';btn.textContent='Corriger';
+ const out=document.createElement('p');
+ btn.onclick=()=>{let s=0;items.forEach((it,n)=>{const labs=wrap.querySelectorAll(`input[name="${key}${n}"]`);labs.forEach((inp,j)=>{const L=inp.parentElement;L.classList.remove('ok','ko');if(it.opts[j].ok)L.classList.add('ok');else if(inp.checked)L.classList.add('ko')});const c=[...labs].findIndex(x=>x.checked);if(c>=0&&it.opts[c].ok)s++});
+  out.innerHTML=`<b>Score : ${s}/${items.length}.</b> ${passMsg(s)}`;btn.disabled=true;onDone(s,items.length);renderNav();const again=document.createElement('button');again.className='b sec';again.textContent='Recommencer';again.onclick=()=>render();out.appendChild(document.createElement('br'));out.appendChild(again)};
+ wrap.appendChild(btn);wrap.appendChild(out);return wrap;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function lvl1(){
+ V().innerHTML=`<section class="card"><h2>Niveau 1 : Repères</h2><p>16 questions sur le vocabulaire de base. Si tu ne sais pas, choisis quand même : tu verras la bonne réponse. Ce premier passage sert aussi à voir ce que tu sais déjà.</p><p class="small mut">Validation : 15/16. Tu peux recommencer après 10 minutes, les questions changent d'ordre.</p><div id="qz"></div></section>`;
+ document.getElementById('qz').appendChild(quizBlock(Q1,'q1',s=>s>=15?'Niveau 1 validé. Les schémas guidés sont ouverts.':'Relis les réponses en vert, fais une pause de 10 minutes, puis recommence.',(s,t)=>{(S.quiz.L1=S.quiz.L1||[]).push({d:today(),ts:Date.now(),s,t});save()}));
+}
+
+let dSel='f31', dMode='learn';
+function lvlDiag(level){
+ const modes=level===2?[['learn','Apprendre (réponses visibles)'],['bank','Avec la liste de mots']]:[['mem','De mémoire'],['memx','De mémoire, numéros mélangés']];
+ if(!modes.some(m=>m[0]===dMode))dMode=modes[0][0];
+ const r=lv();
+ V().innerHTML=`<section class="card"><h2>Niveau ${level} : ${LEVELS[level-1].t}</h2>
+ <p>${level===2?'D\'abord « Apprendre » pour voir les réponses avec leur image, puis « Avec la liste de mots » pour valider. Pour chaque schéma : au plus une erreur.':'Écris les mots sans aide. Les fautes d\'accent et petites fautes de frappe sont acceptées. Pour chaque schéma : 90 % juste, en ${gapTxt()}. Le mode « numéros mélangés » change la place des numéros : tu ne peux pas te fier à l\'ordre.'}</p>
+ <div class="tabs" id="dtabs"></div><div class="tabs" id="mtabs"></div><div id="dzone"></div>${level===2?'<h3>Le trajet du bol alimentaire</h3><p class="small">Clique les étapes dans le bon ordre, de la bouche jusqu’à l’anus.</p><div class="order" id="ord"></div>':''}</section>`;
+ const dt=document.getElementById('dtabs');
+ DIAGS.forEach(d=>{const st=S.diag[d.id]||{};const ok=level===2?(st.bank||[]).some(x=>x.s>=x.t-1):sess((st.mem||[]).filter(x=>x.s>=goalOf(d,x.t)));
+  const b=document.createElement('button');b.innerHTML=`${d.fig} ${d.title}${level===2?(ok?' <span class="pill ok">validé</span>':''):` <span class="pill ${ok>=2?'ok':''}">${Math.min(ok,2)}/2 passages</span>`}`;
+  if(d.id===dSel)b.classList.add('on');b.onclick=()=>{dSel=d.id;lvlDiag(level)};dt.appendChild(b)});
+ const mt=document.getElementById('mtabs');
+ modes.forEach(([m,l])=>{const b=document.createElement('button');b.textContent=l;if(m===dMode)b.classList.add('on');b.onclick=()=>{dMode=m;lvlDiag(level)};mt.appendChild(b)});
+ drawDiag(DIAGS.find(d=>d.id===dSel),dMode,level);
+ if(level===2)orderBlock(document.getElementById('ord'));
+}
+
+function svgFor(d,labels,cls){
+ // labels[i] = displayed number for point i
+ const pts=d.pts.map((p,i)=>`<line class="lead" x1="${p.x}" y1="${p.y}" x2="${p.px}" y2="${p.py}"/><circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#333"/>`).join('');
+ const nums=d.pts.map((p,i)=>`<g class="num ${cls?cls[i]||'':''}"><circle cx="${p.px}" cy="${p.py}" r="11"/><text x="${p.px}" y="${p.py}">${labels[i]}</text></g>`).join('');
+ return `<svg class="dg" viewBox="0 0 420 300" role="img" aria-label="${d.title}">${d.svg}${pts}${nums}</svg>`;
+}
+
+function drawDiag(d,mode,level){
+ const z=document.getElementById('dzone');
+ const n=d.ans.length;
+ let perm=[...Array(n).keys()]; // perm[k] = point index shown as number k+1
+ if(mode==='memx')perm=shuffle(perm);
+ const labelOf=Array(n);perm.forEach((pi,k)=>labelOf[pi]=k+1);
+ const items=perm.map(pi=>({pi,item:d.ans[pi]}));
+ let list='';
+ if(mode==='learn'){
+  list=items.map((x,k)=>`<li><span class="k">${k+1}</span><div class="body"><b>${x.item.a}</b><div class="img">${x.item.img}</div></div></li>`).join('');
+ }else if(mode==='bank'){
+  const bank=shuffle(d.ans.map(a=>a.a));
+  list=items.map((x,k)=>`<li><span class="k">${k+1}</span><div class="body"><select data-k="${k}"><option value="">choisir…</option>${bank.map(b=>`<option>${b}</option>`).join('')}</select><div class="res" id="r${k}"></div></div></li>`).join('');
+ }else{
+  list=items.map((x,k)=>`<li><span class="k">${k+1}</span><div class="body"><input data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ta réponse"><div class="res" id="r${k}"></div></div></li>`).join('');
+ }
+ z.innerHTML=`<p class="small"><b>Au lit du patient :</b> ${d.why}</p>
+  <div class="diagwrap"><div id="svgbox">${svgFor(d,labelOf)}</div>
+  <div><ol class="ans">${list}</ol>
+  ${mode==='learn'?'<p class="small mut">Regarde, dis les mots à voix haute en touchant chaque numéro, puis passe à « Avec la liste de mots ».</p>':'<button class="b" id="chk">Corriger</button><div id="sc"></div>'}
+  </div></div>
+  <p class="small mut">Schéma redessiné et simplifié (${d.fig}).</p>`;
+ if(mode==='learn')return;
+ document.getElementById('chk').onclick=()=>{
+  const cls=Array(n);let s=0;const marks=[];
+  items.forEach((x,k)=>{const el=z.querySelector(`[data-k="${k}"]`);const v=el.value;const ok=mode==='bank'?v===x.item.a:isOk(v,x.item,d.ans);
+   marks[k]=ok;if(ok)s++;cls[x.pi]=ok?'ok':'ko';el.disabled=true;
+   const r=document.getElementById('r'+k);r.className='res '+(ok?'ok':'ko');
+   r.innerHTML=ok?`Juste : ${x.item.a}`:`Réponse : <b>${x.item.a}</b> <span class="img">(${x.item.img})</span>${mode!=='bank'&&v.trim()?` <button class="b sec" data-ov="${k}" style="padding:2px 8px;font-size:.8rem">J'avais juste</button>`:''}`});
+  document.getElementById('svgbox').innerHTML=svgFor(d,labelOf,cls);
+  const key=mode==='bank'?'bank':'mem';const st=S.diag[d.id]=S.diag[d.id]||{};(st[key]=st[key]||[]).push({d:today(),ts:Date.now(),s,t:n});save();
+  const rec=st[key][st[key].length-1];
+  const msg=()=>{const goal=key==='bank'?n-1:goalOf(d,n);document.getElementById('sc').innerHTML=`<p><b>${rec.s}/${n}</b> ${rec.s>=goal?'Réussi pour ce schéma.':'Pas encore : refais-le plus tard en te concentrant sur tes erreurs.'}${key==='mem'&&rec.s>=goal?(gapH()===2?' Refais-le dans au moins 2 heures (ou avant de dormir) pour le deuxième passage.':' Refais-le demain pour le deuxième passage.'):''}</p><button class="b sec" id="again">Recommencer</button>`;document.getElementById('again').onclick=()=>lvlDiag(level);renderNav()};
+  msg();
+  z.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const k=+b.dataset.ov;if(marks[k])return;marks[k]=true;rec.s++;rec.ov=(rec.ov||0)+1;save();cls[items[k].pi]='ok';document.getElementById('svgbox').innerHTML=svgFor(d,labelOf,cls);const r=document.getElementById('r'+k);r.className='res ok';r.textContent='Accepté : '+items[k].item.a;msg()});
+  document.getElementById('chk').disabled=true;
+ };
+}
+
+function orderBlock(el){
+ let picked=[];const pool=shuffle(ORDER);
+ const draw=()=>{el.innerHTML=`<div class="picked">${picked.map((p,i)=>`${i+1}. ${p}`).join(' → ')||'<span class="mut small">ton ordre apparaît ici</span>'}</div>`+pool.filter(p=>!picked.includes(p)).map(p=>`<button>${p}</button>`).join('')+(picked.length?'<br><button class="b sec" id="ordr">Effacer</button>':'');
+  el.querySelectorAll('button:not(#ordr)').forEach(b=>b.onclick=()=>{picked.push(b.textContent);if(picked.length===ORDER.length){const ok=picked.every((p,i)=>p===ORDER[i]);S.order.push({d:today(),ts:Date.now(),ok});save();renderNav();
+   el.innerHTML=`<p class="res ${ok?'ok':'ko'}">${ok?'Juste.':'Pas tout à fait. Voici l\'ordre juste :'}</p><ol>${ORDER.map((p,i)=>`<li><b>${p}</b> : ${ORDER_WHAT[i]}</li>`).join('')}</ol><button class="b sec" id="ordr2">Recommencer</button>`;document.getElementById('ordr2').onclick=()=>{picked=[];draw()}}else draw()});
+  const er=el.querySelector('#ordr');if(er)er.onclick=()=>{picked=[];draw()}};
+ draw();
+}
+
+function lvl4(){
+ S.expl=S.expl||{};
+ const od=sess((S.quiz.L4||[]).filter(x=>x.s>=10));
+ V().innerHTML=`<section class="card"><h2>Niveau 4 : Comprendre et expliquer</h2><p>Validation : 10/12 au quiz${express()?'':` en ${gapTxt()} (${Math.min(od,2)}/2)`}, et les 10 explications travaillées (${Object.keys(S.expl).length}/10).</p>
+ <h3>A. Être capable d'expliquer</h3><p class="small">Ce sont les questions « explique » du test. Dis ta réponse à voix haute ou écris-la, puis ouvre les points attendus et coche honnêtement ceux que tu avais.</p><div id="xp"></div>
+ <h3>B. Quiz</h3><div id="qz"></div></section>`;
+ const xp=document.getElementById('xp');
+ EXPLAIN.forEach((c,i)=>{const st=S.expl[i];const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}.</b> ${c.q}${st!==undefined?` <span class="pill ${st>=c.k.length?'ok':''}">${st}/${c.k.length}</span>`:''}</p><details><summary>Voir les points attendus</summary>${c.k.map(k=>`<label style="display:block"><input type="checkbox" data-x="${i}"> ${k}</label>`).join('')}<button class="b sec" data-xs="${i}">C'est noté</button></details>`;xp.appendChild(d)});
+ xp.querySelectorAll('[data-xs]').forEach(b=>b.onclick=()=>{const i=+b.dataset.xs;S.expl[i]=xp.querySelectorAll(`[data-x="${i}"]:checked`).length;save();lvl4();renderNav()});
+ document.getElementById('qz').appendChild(quizBlock(Q4,'q4',s=>s>=10?(express()?'Réussi.':gapH()===2?'Réussi. Refais-le dans au moins 2 heures pour valider.':'Réussi pour aujourd\'hui. Refais-le demain pour valider.'):'Relis les réponses en vert et réessaie plus tard.',(s,t)=>{(S.quiz.L4=S.quiz.L4||[]).push({d:today(),ts:Date.now(),s,t});save()}));
+}
+
+function lvl5(){
+ clearInterval(timerId);
+ V().innerHTML=`<section class="card"><h2>Niveau 5 : Prête pour le test</h2>
+ <h3>A. Cas de soins</h3><p class="small">Réponds d'abord dans ta tête ou sur papier, puis ouvre les points attendus et coche honnêtement ceux que tu avais. Ces cas appliquent le chapitre à des situations de soins ; ce qui dépasse le manuel est marqué « complément ».</p><div id="cs"></div>
+ <h3>B. Examen blanc</h3><p class="small">20 questions tirées au hasard, 25 minutes. Validation : 16/20. Si tu échoues, révise tes erreurs et repasse-le plus tard : les questions changent d'ordre et en partie de contenu.</p>
+ <button class="b" id="go">Lancer l'examen blanc</button> <span class="timer" id="tm"></span><div id="ex"></div></section>`;
+ const cs=document.getElementById('cs');
+ CASES.forEach((c,i)=>{const st=S.cases[i];const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>Cas ${i+1}.</b> ${c.q}${st!==undefined?` <span class="pill ok">fait : ${st}/${c.k.length}</span>`:''}</p><details><summary>Voir les points attendus</summary>${c.k.map((k,j)=>`<label style="display:block"><input type="checkbox" data-c="${i}"> ${k}</label>`).join('')}<button class="b sec" data-save="${i}">J'ai fait ce cas</button></details>`;
+  cs.appendChild(d)});
+ cs.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const i=+b.dataset.save;S.cases[i]=cs.querySelectorAll(`[data-c="${i}"]:checked`).length;save();lvl5();renderNav()});
+ document.getElementById('go').onclick=()=>{
+  const pool=shuffle([...Q1,...Q4]).slice(0,20);const ex=document.getElementById('ex');ex.innerHTML='';
+  let left=25*60;clearInterval(timerId);const tm=document.getElementById('tm');
+  const block=quizBlock(pool,'qx',s=>s>=16?'Examen blanc réussi. Si les cas sont faits aussi, tu es prête pour le test.':'Regarde les erreurs, révise ces points et repasse-le plus tard.',(s,t)=>{clearInterval(timerId);tm.textContent='';S.exam.push({d:today(),ts:Date.now(),s,t});save()});
+  ex.appendChild(block);
+  timerId=setInterval(()=>{left--;tm.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left<=0){clearInterval(timerId);block.querySelector('button.b').click()}},1000);
+ };
+}
+
+/* ---------- Pied de page ---------- */
+document.getElementById('exp').onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));prompt('Copie ce code et garde-le (message, note) :',code)};
+document.getElementById('imp').onclick=()=>{const c=prompt('Colle ton code de progression :');if(!c)return;try{S=JSON.parse(decodeURIComponent(escape(atob(c.trim()))))||{};S.diag=S.diag||{};S.quiz=S.quiz||{};S.cases=S.cases||{};S.exam=S.exam||[];S.order=S.order||[];S.expl=S.expl||{};S.ess=S.ess||{};save();render()}catch(e){alert('Code illisible.')}};
+document.getElementById('prev').onclick=()=>{S.preview=!S.preview;save();render()};
+document.getElementById('prt').onclick=()=>{
+ const w=V();w.innerHTML=DIAGS.map(d=>{const lab=d.ans.map((_,i)=>i+1);return `<section class="card printpage"><h2>${d.fig} – ${d.title}</h2>${svgFor(d,lab)}<p>${d.ans.map((_,i)=>`${i+1}. ______________________`).join('<br>')}</p></section>`}).join('')+
+ `<section class="card"><h2>Corrigé</h2>${DIAGS.map(d=>`<h3>${d.fig} – ${d.title}</h3><ol>${d.ans.map(a=>`<li><b>${a.a}</b> <span class="img">(${a.img})</span></li>`).join('')}</ol>`).join('')}</section>`;
+ setTimeout(()=>window.print(),300);
+};
+render();
+</script>
+</body>
+</html>
