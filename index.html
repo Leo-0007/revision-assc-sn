@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révision ASSC">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232f5d8a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23f6c9a8%27/%3E%3C/svg%3E">
+<title>Système nerveux – révision CFC ASSC</title>
+<style>
+:root{--ink:#1f2430;--mut:#5d6575;--line:#d9dde5;--bg:#f7f6f2;--card:#fff;--acc:#2f5d8a;--ok:#2e7d4f;--ko:#b23b3b;--warn:#a46a00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;color:var(--mut);font-size:.92rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+nav.levels{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav.levels button{flex:1 1 150px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+nav.levels button .n{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+nav.levels button .t{font-weight:600;display:block}
+nav.levels button .s{font-size:.8rem;color:var(--mut)}
+nav.levels button.done{border-color:var(--ok)}
+nav.levels button.done .s{color:var(--ok)}
+nav.levels button.locked{opacity:.55}
+nav.levels button.cur{outline:2px solid var(--acc)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+h2{font-size:1.15rem;margin:0 0 8px}
+h3{font-size:1rem;margin:16px 0 6px}
+.mut{color:var(--mut)}
+.small{font-size:.88rem}
+button.b{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;margin:4px 6px 4px 0}
+button.b.sec{background:#fff;color:var(--acc)}
+button.b:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:#e8ebf0;border-radius:4px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.diagwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){.diagwrap{grid-template-columns:1fr}}
+svg.dg{width:100%;height:auto;background:#fcfcfa;border:1px solid var(--line);border-radius:10px}
+svg.dg .num circle{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+svg.dg .num text{font:bold 12px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+svg.dg .lead{stroke:#444;stroke-width:1;fill:none}
+svg.dg .num.ok circle{fill:#dff1e6;stroke:var(--ok)}
+svg.dg .num.ko circle{fill:#f7e0e0;stroke:var(--ko)}
+ol.ans{padding-left:0;list-style:none;margin:0}
+ol.ans li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+ol.ans li .k{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+ol.ans li .body{flex:1}
+ol.ans input,ol.ans select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.res{font-size:.88rem;margin-top:3px}
+.res.ok{color:var(--ok)}.res.ko{color:var(--ko)}
+.img{color:var(--mut);font-size:.86rem;font-style:italic}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q .opts label{display:block;padding:5px 8px;margin:3px 0;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.q .opts label.ok{border-color:var(--ok);background:#eef8f2}
+.q .opts label.ko{border-color:var(--ko);background:#fbeeee}
+.pill{display:inline-block;font-size:.78rem;border-radius:12px;padding:1px 8px;background:#eef1f6;color:var(--mut);margin-left:6px}
+.pill.ok{background:#e3f3ea;color:var(--ok)}
+table.plan{border-collapse:collapse;width:100%;font-size:.92rem}
+table.plan td,table.plan th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.order button{font:inherit;margin:4px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.order .picked{min-height:40px;border:1px dashed var(--line);border-radius:8px;padding:6px;margin:6px 0}
+.timer{font-weight:700;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warn);padding:6px 10px;background:#fff8ea;font-size:.9rem;margin:8px 0}
+footer{max-width:900px;margin:0 auto;padding:10px 16px 40px;color:var(--mut);font-size:.82rem}
+@media print{
+  header,nav.levels,.noprint,button{display:none!important}
+  body{background:#fff}
+  section.card{border:none;break-inside:avoid;page-break-inside:avoid}
+  .printpage{page-break-after:always}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Système nerveux : révision CFC ASSC</h1>
+  <p>Manuel ASSC, cahier 5, chapitre C.4. Séances de 15 à 25 minutes. Tu montes d'un niveau quand tu as validé le précédent.</p>
+</header>
+<main>
+  <nav class="levels" id="levels"></nav>
+  <div id="view"></div>
+</main>
+<footer class="noprint">
+  Ta progression est enregistrée sur cet appareil uniquement (rien n'est envoyé). Pour la garder en changeant d'appareil :
+  <button class="b sec" id="exp">Exporter ma progression</button>
+  <button class="b sec" id="imp">Importer</button>
+  <button class="b sec" id="prt">Imprimer les schémas vierges et le corrigé</button>
+  <button class="b sec" id="prev">Aperçu de tout (sans valider)</button>
+</footer>
+
+<script>
+/* ---------- Données : schémas redessinés (simplifiés) ---------- */
+const NUM = (x,y,px,py)=>({x,y,px,py});
+const DIAGS = [
+{id:'f1', fig:'Fig. 1', title:'SNC et SNP', why:'quand une personne ne sent plus ses pieds, ce sont les nerfs du SNP qui sont touchés (exemple : diabète, complément).',
+ svg:`
+ <path d="M150 40 Q150 10 210 8 Q270 10 270 40 L270 90 Q270 105 222 108 L222 222 L198 222 L198 108 Q150 105 150 90 Z" fill="none" stroke="#7a8597" stroke-dasharray="5 4"/>
+ <ellipse cx="282" cy="178" rx="34" ry="52" fill="none" stroke="#c9a227" stroke-dasharray="5 4"/>
+ <circle cx="210" cy="55" r="34" fill="#f3c6c6" stroke="#9c4f4f"/>
+ <rect x="204" y="88" width="12" height="130" rx="6" fill="#f3c6c6" stroke="#9c4f4f"/>
+ <g stroke="#c9a227" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M210 110 L150 150 L120 215"/><path d="M210 110 L270 150 L300 215"/>
+  <path d="M210 218 L180 290"/><path d="M210 218 L240 290"/>
+  <path d="M210 140 L168 158"/><path d="M210 170 L252 186"/><path d="M210 195 L170 210"/>
+ </g>`,
+ pts:[NUM(210,50,330,35),NUM(210,160,335,120),NUM(132,185,55,215),NUM(152,40,55,45),NUM(316,180,375,230)],
+ ans:[
+  {a:'Encéphale',img:'le « tableau électrique » dans le crâne'},
+  {a:'Moelle épinière',img:'le gros câble central dans la colonne'},
+  {a:'Nerfs périphériques',alt:['nerfs','nerf peripherique','nerf'],img:'les câbles dans les murs, qui vont partout'},
+  {a:'Système nerveux central (SNC)',alt:['snc','systeme nerveux central'],img:'Central = commande (encéphale + moelle)'},
+  {a:'Système nerveux périphérique (SNP)',alt:['snp','systeme nerveux peripherique'],img:'Périphérique = partout'}
+ ]},
+{id:'f2', fig:'Fig. 2', title:'Afférences et efférences', why:'il se brûle sans retirer la main ? Soit l\'information n\'arrive pas (afférent), soit l\'ordre ne part pas (efférent).',
+ svg:`
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+ <rect x="20" y="110" width="100" height="70" rx="10" fill="#e9f1fb" stroke="#5a7fa8"/>
+ <ellipse cx="70" cy="145" rx="26" ry="14" fill="#fff" stroke="#5a7fa8"/><circle cx="70" cy="145" r="7" fill="#5a7fa8"/>
+ <rect x="160" y="90" width="100" height="110" rx="12" fill="#f3c6c6" stroke="#9c4f4f"/>
+ <rect x="300" y="110" width="100" height="70" rx="10" fill="#fbe9d6" stroke="#b07a3c"/>
+ <ellipse cx="350" cy="145" rx="30" ry="13" fill="#f0c49a" stroke="#b07a3c"/>
+ <path d="M330 140 Q350 132 370 140 M330 150 Q350 158 370 150" stroke="#b07a3c" fill="none"/>
+ <path d="M120 125 L158 125" stroke="#333" stroke-width="3" marker-end="url(#ar)"/>
+ <path d="M262 165 L298 165" stroke="#333" stroke-width="3" marker-end="url(#ar)"/>`,
+ pts:[NUM(70,165,70,240),NUM(140,125,120,50),NUM(210,110,210,40),NUM(280,165,300,250),NUM(350,128,350,60)],
+ ans:[
+  {a:'Organes des sens (entrées)',alt:['organes des sens','organes sensoriels','recepteurs','organe des sens'],img:'l\'œil, la peau, l\'oreille captent'},
+  {a:'Voie afférente (sensitive)',alt:['voie afferente','afferente','afferent','voie sensitive','sensitive'],img:'A comme « Arrive » au centre'},
+  {a:'Système nerveux central (SNC)',alt:['snc','systeme nerveux central'],img:'reçoit, traite, décide'},
+  {a:'Voie efférente (motrice)',alt:['voie efferente','efferente','efferent','voie motrice','motrice'],img:'E comme « Exécute », ça s\'en va'},
+  {a:'Muscles et glandes (sorties)',alt:['muscles et glandes','muscles','muscle et glande'],img:'ce qui agit'}
+ ]},
+{id:'f4', fig:'Fig. 4', title:'Structure du neurone', why:'dans la sclérose en plaques, c\'est la gaine de myéline qui est abîmée (complément, à confirmer avec la formatrice).',
+ svg:`
+ <g stroke="#c98a5a" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M92 132 L60 105 L38 88"/><path d="M60 105 L45 118"/><path d="M90 160 L55 175 L35 170"/><path d="M55 175 L48 195"/>
+  <path d="M100 124 L88 90 L95 70"/><path d="M88 90 L70 80"/><path d="M104 176 L95 210 L80 225"/>
+ </g>
+ <circle cx="110" cy="150" r="28" fill="#f6c9a8" stroke="#c98a5a" stroke-width="2"/>
+ <circle cx="110" cy="150" r="10" fill="#8a4b2a"/>
+ <line x1="138" y1="150" x2="335" y2="150" stroke="#c98a5a" stroke-width="6"/>
+ <g fill="#f1e3b3" stroke="#b49a4a"><rect x="160" y="141" width="32" height="18" rx="9"/><rect x="200" y="141" width="32" height="18" rx="9"/><rect x="240" y="141" width="32" height="18" rx="9"/><rect x="280" y="141" width="32" height="18" rx="9"/></g>
+ <g stroke="#c98a5a" stroke-width="3" fill="none"><path d="M335 150 L368 122"/><path d="M335 150 L374 150"/><path d="M335 150 L368 178"/></g>
+ <g fill="#c98a5a"><circle cx="370" cy="120" r="7"/><circle cx="377" cy="150" r="7"/><circle cx="370" cy="180" r="7"/></g>`,
+ pts:[NUM(48,96,40,40),NUM(124,170,70,260),NUM(110,150,150,60),NUM(149,150,170,250),NUM(256,141,256,70),NUM(377,152,385,240)],
+ ans:[
+  {a:'Dendrite',alt:['dendrites'],img:'les branches de l\'arbre (« dendron ») : elles captent'},
+  {a:'Corps cellulaire',alt:['corps','corps cellulaire avec noyau','soma'],img:'le boîtier du chargeur'},
+  {a:'Noyau',alt:['noyau cellulaire'],img:'le centre de commande de la cellule'},
+  {a:'Axone',img:'le câble qui transmet'},
+  {a:'Gaine de myéline',alt:['myeline','gaine de myeline'],img:'le plastique isolant du câble'},
+  {a:'Boutons terminaux',alt:['bouton terminal','terminaisons','boutons'],img:'la fiche qui se branche plus loin'}
+ ]},
+{id:'f5', fig:'Fig. 5', title:'La synapse', why:'Beaucoup de médicaments agissent ici, sur les neurotransmetteurs (antidépresseurs, médicaments de Parkinson : complément hors manuel).',
+ svg:`
+ <path d="M175 0 L175 70 Q130 90 140 130 Q150 165 210 165 Q270 165 280 130 Q290 90 245 70 L245 0 Z" fill="#f6c9a8" stroke="#c98a5a" stroke-width="2"/>
+ <path d="M210 8 L210 52" stroke="#333" stroke-width="3" marker-end="url(#ar5)"/>
+ <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+ <g fill="#fff" stroke="#8a4b2a"><circle cx="185" cy="115" r="10"/><circle cx="212" cy="132" r="10"/><circle cx="240" cy="112" r="10"/><circle cx="214" cy="98" r="10"/></g>
+ <g fill="#8a4b2a"><circle cx="183" cy="113" r="2"/><circle cx="188" cy="118" r="2"/><circle cx="210" cy="130" r="2"/><circle cx="215" cy="135" r="2"/><circle cx="238" cy="110" r="2"/><circle cx="243" cy="115" r="2"/><circle cx="212" cy="96" r="2"/><circle cx="217" cy="100" r="2"/>
+  <circle cx="190" cy="176" r="2.5"/><circle cx="205" cy="182" r="2.5"/><circle cx="222" cy="175" r="2.5"/><circle cx="236" cy="183" r="2.5"/></g>
+ <rect x="100" y="192" width="220" height="80" rx="10" fill="#cfe3f6" stroke="#5a7fa8" stroke-width="2"/>
+ <g fill="none" stroke="#2f5d8a" stroke-width="3"><path d="M168 198 L168 190 M176 198 L176 190"/><path d="M198 198 L198 190 M206 198 L206 190"/><path d="M228 198 L228 190 M236 198 L236 190"/><path d="M258 198 L258 190 M266 198 L266 190"/></g>`,
+ pts:[NUM(210,30,320,25),NUM(185,80,60,60),NUM(240,112,340,95),NUM(262,152,355,145),NUM(170,180,55,175),NUM(232,192,350,215),NUM(150,194,60,265)],
+ ans:[
+  {a:'Influx nerveux',alt:['influx','signal electrique'],img:'le courant qui arrive par le câble'},
+  {a:'Bouton terminal',alt:['bouton terminal de l axone','bouton'],img:'la maison d\'où l\'on lance les colis'},
+  {a:'Vésicule (neurotransmetteurs)',alt:['vesicule','vesicules','neurotransmetteur','neurotransmetteurs','neurotransmetteur dans une vesicule'],img:'les colis pleins de messagers chimiques'},
+  {a:'Membrane présynaptique',alt:['membrane presynaptique','membrane pre synaptique','presynaptique'],img:'pré = avant la rue'},
+  {a:'Fente synaptique',alt:['fente'],img:'la rue entre les deux maisons'},
+  {a:'Récepteur',alt:['recepteurs','recepteur post synaptique'],img:'la boîte aux lettres d\'en face'},
+  {a:'Membrane postsynaptique',alt:['membrane post synaptique','postsynaptique','post synaptique'],img:'post = après la rue (comme post-scriptum)'}
+ ]},
+{id:'f8', fig:'Fig. 8', title:'L\'encéphale en coupe', why:'« encéphale » = tout ce qui est dans le crâne. Le cerveau n\'en est qu\'une partie.',
+ svg:`
+ <path d="M80 175 Q65 60 200 40 Q335 38 350 150 Q345 172 300 168 Q260 172 232 168 Q170 182 80 175 Z" fill="#f3c6c6" stroke="#9c4f4f" stroke-width="2"/>
+ <path d="M120 120 Q160 95 200 112 M230 90 Q270 80 300 110 M150 70 Q190 60 220 72" stroke="#c48888" fill="none"/>
+ <ellipse cx="205" cy="150" rx="30" ry="18" fill="#e39a9a" stroke="#9c4f4f"/>
+ <ellipse cx="300" cy="200" rx="45" ry="28" fill="#d9b3e6" stroke="#7d5a8c"/>
+ <path d="M262 192 Q300 182 340 194 M262 204 Q300 196 342 206 M268 215 Q300 210 334 217" stroke="#7d5a8c" fill="none"/>
+ <rect x="193" y="165" width="26" height="85" rx="10" fill="#d99f8f" stroke="#9c4f4f"/>
+ <rect x="199" y="248" width="14" height="48" rx="6" fill="#e6c88a" stroke="#a88a3c"/>`,
+ pts:[NUM(150,95,50,40),NUM(205,150,55,150),NUM(312,200,385,250),NUM(206,215,85,230),NUM(206,282,300,285)],
+ ans:[
+  {a:'Cerveau',img:'la couronne de l\'arbre : pense, décide'},
+  {a:'Diencéphale',img:'« dia » = entre : le cœur caché au milieu'},
+  {a:'Cervelet',img:'« -et » = petit cerveau, accroché derrière en bas'},
+  {a:'Tronc cérébral',alt:['tronc'],img:'le tronc qui descend vers la moelle'},
+  {a:'Moelle épinière',alt:['moelle'],img:'la suite du tronc, dans la colonne'}
+ ]},
+{id:'f9', fig:'Fig. 9', title:'Les lobes du cerveau', why:'chaque lobe porte des centres (bouger, sentir, entendre, voir). Après un AVC, le déficit dépend de la zone touchée (complément).',
+ svg:`
+ <defs><clipPath id="br"><path d="M60 160 Q50 70 160 50 Q280 35 350 110 Q372 170 320 190 Q260 200 200 205 Q140 215 100 200 Q60 190 60 160Z"/></clipPath></defs>
+ <ellipse cx="300" cy="222" rx="48" ry="24" fill="#d9b3e6" stroke="#7d5a8c"/>
+ <path d="M262 218 Q300 210 344 220 M266 230 Q300 224 338 232" stroke="#7d5a8c" fill="none"/>
+ <rect x="228" y="195" width="28" height="90" rx="10" fill="#d99f8f" stroke="#9c4f4f" transform="rotate(8 242 240)"/>
+ <g clip-path="url(#br)">
+  <polygon points="0,0 205,0 178,150 0,150" fill="#f4a6a6"/>
+  <polygon points="205,0 312,0 302,128 178,150" fill="#a9c8f0"/>
+  <polygon points="312,0 420,0 420,230 300,230 302,128" fill="#f6e08f"/>
+  <polygon points="0,150 178,150 302,128 300,230 0,230" fill="#f7c6dc"/>
+ </g>
+ <path d="M60 160 Q50 70 160 50 Q280 35 350 110 Q372 170 320 190 Q260 200 200 205 Q140 215 100 200 Q60 190 60 160Z" fill="none" stroke="#555" stroke-width="2"/>
+ <path d="M203 44 Q190 95 178 150" stroke="#222" stroke-width="3" fill="none"/>`,
+ pts:[NUM(110,110,40,30),NUM(193,90,190,15),NUM(255,85,300,20),NUM(335,145,395,95),NUM(215,178,110,262),NUM(318,228,385,270),NUM(246,262,185,284)],
+ ans:[
+  {a:'Lobe frontal',alt:['frontal'],img:'main sur le front : F = Faire. L\'aire motrice (bouger) est dans le lobe frontal, en rouge'},
+  {a:'Sillon central',img:'devant on agit, derrière on sent'},
+  {a:'Lobe pariétal',alt:['parietal'],img:'main sur le sommet : P = Palper. L\'aire de la sensibilité est dans le lobe pariétal, en bleu'},
+  {a:'Lobe occipital',alt:['occipital'],img:'main à l\'arrière du crâne : O = Œil. Le centre visuel est dans le lobe occipital, en jaune'},
+  {a:'Lobe temporal',alt:['temporal'],img:'doigts sur la tempe : T = Téléphone. Le centre auditif est dans le lobe temporal, en rose'},
+  {a:'Cervelet',img:'petit cerveau, sous le lobe occipital'},
+  {a:'Tronc cérébral',alt:['tronc'],img:'descend vers la moelle'}
+ ]},
+{id:'f18', fig:'Fig. 18', title:'Les méninges (en coupe)', why:'les méninges protègent et amortissent. Fièvre, mal de tête et nuque raide font penser à une méningite : on alerte tout de suite (complément).',
+ svg:`
+ <rect x="20" y="25" width="300" height="55" fill="#ece5d2" stroke="#a89a72"/>
+ <g fill="#cbbf9a"><circle cx="60" cy="45" r="4"/><circle cx="110" cy="60" r="5"/><circle cx="170" cy="42" r="4"/><circle cx="230" cy="62" r="5"/><circle cx="285" cy="45" r="4"/></g>
+ <rect x="20" y="80" width="300" height="20" fill="#c96f6f"/>
+ <rect x="20" y="100" width="300" height="8" fill="#a98cc4"/>
+ <rect x="20" y="108" width="300" height="42" fill="#d4ecf8"/>
+ <g stroke="#a98cc4" stroke-width="1.2"><path d="M40 108 L48 150 M80 108 L70 150 M120 108 L128 150 M160 108 L150 150 M200 108 L210 150 M240 108 L232 150 M280 108 L290 150"/></g>
+ <rect x="20" y="150" width="300" height="6" fill="#e07c9c"/>
+ <path d="M20 156 L320 156 L320 225 Q240 240 170 228 Q100 240 20 226 Z" fill="#b9b0a6"/>
+ <path d="M20 226 Q100 240 170 228 Q240 240 320 225 L320 290 L20 290 Z" fill="#efebe5"/>`,
+ pts:[NUM(150,52,370,40),NUM(200,90,370,85),NUM(235,104,370,125),NUM(262,130,370,165),NUM(290,153,370,205),NUM(305,195,370,248)],
+ ans:[
+  {a:'Boîte crânienne',alt:['crane','os du crane','boite cranienne'],img:'le casque en os'},
+  {a:'Dure-mère',alt:['dure mere','duremere'],img:'D = Dehors, le cuir dur'},
+  {a:'Arachnoïde',alt:['arachnoide'],img:'A = la toile d\'araignée'},
+  {a:'Liquide céphalo-rachidien (LCR)',alt:['lcr','liquide cephalorachidien','liquide cephalo rachidien','liquide cerebrospinal','lcs'],img:'le papier bulle liquide qui amortit'},
+  {a:'Pie-mère',alt:['pie mere','piemere'],img:'P = Plus profond, le film collé au cerveau'},
+  {a:'Substance grise (cortex)',alt:['substance grise','cortex','encephale substance grise','cortex cerebral'],img:'les corps des neurones, en surface'}
+ ]}
+];
+
+/* ---------- Questions ---------- */
+const Q1 = [
+ ['Le système nerveux central (SNC) comprend :',['l\'encéphale et la moelle épinière','l\'encéphale et les nerfs','la moelle épinière et les nerfs','le cerveau seulement']],
+ ['Les nerfs qui relient le SNC aux organes forment :',['le système nerveux périphérique (SNP)','le système nerveux central','le système hormonal']],
+ ['Une voie afférente transporte l\'information :',['vers le SNC (sensitive)','du SNC vers les muscles','d\'un hémisphère à l\'autre']],
+ ['Une voie efférente est :',['motrice','sensitive','hormonale']],
+ ['L\'unité fonctionnelle du système nerveux est :',['le neurone','la synapse','la gaine de myéline']],
+ ['Les prolongements très ramifiés qui reçoivent les stimuli sont :',['les dendrites','l\'axone','les boutons terminaux']],
+ ['Le prolongement qui conduit le signal vers la sortie est :',['l\'axone','la dendrite','les boutons terminaux']],
+ ['La gaine de myéline :',['isole et protège l\'axone','fabrique les neurotransmetteurs','reçoit les stimuli']],
+ ['L\'espace entre deux neurones s\'appelle :',['la fente synaptique','la gaine de myéline','le sillon central']],
+ ['Les 4 parties de l\'encéphale sont :',['cerveau, diencéphale, cervelet, tronc cérébral','cerveau, cervelet, moelle, nerfs','les lobes frontal, pariétal, temporal, occipital']],
+ ['Les deux hémisphères sont reliés par :',['le corps calleux','le tronc cérébral','le sillon central']],
+ ['Lequel N\'EST PAS un lobe du cerveau ?',['le lobe dorsal','le lobe frontal','le lobe pariétal','le lobe occipital']],
+ ['Les méninges, de l\'extérieur vers l\'intérieur :',['dure-mère, arachnoïde, pie-mère','pie-mère, arachnoïde, dure-mère','arachnoïde, dure-mère, pie-mère']],
+ ['Le cortex cérébral est formé de :',['substance grise (corps des neurones)','substance blanche','liquide céphalo-rachidien']],
+ ['Le système nerveux végétatif travaille étroitement avec :',['le système hormonal','le squelette','le système urinaire']],
+ ['Le liquide céphalo-rachidien se trouve :',['avec l\'arachnoïde, autour de l\'encéphale et de la moelle','dans les vaisseaux sanguins','à l\'intérieur de l\'axone']]
+];
+const Q4 = [
+ ['La motricité (bouger volontairement) se trouve dans le lobe :',['frontal','occipital','temporal']],
+ ['La sensibilité du corps (toucher, douleur) se trouve dans le lobe :',['pariétal','frontal','occipital']],
+ ['Le centre de l\'audition se trouve dans le lobe :',['temporal','pariétal','frontal']],
+ ['Le centre de la vision se trouve dans le lobe :',['occipital','temporal','frontal']],
+ ['Le centre de l\'odorat se trouve :',['à la base du cerveau','dans le lobe occipital','dans le cervelet']],
+ ['Le sillon central sépare :',['le lobe frontal et le lobe pariétal','les deux hémisphères','le cerveau et le cervelet']],
+ ['Les deux hémisphères sont séparés par :',['la scissure longitudinale','le sillon central','le corps calleux']],
+ ['Les circonvolutions (gyrus) servent à :',['augmenter la surface du cortex','protéger le cerveau des chocs','fabriquer le LCR']],
+ ['Le long du neurone, le signal est électrique. Selon le manuel, à la synapse la transmission est :',['chimique (neurotransmetteurs)','mécanique','hormonale']],
+ ['Un patient se pique le doigt : l\'information monte au SNC par :',['une voie afférente','une voie efférente','le corps calleux']],
+ ['L\'ordre de retirer la main part du SNC par :',['une voie efférente','une voie afférente','les méninges']],
+ ['Le rôle des méninges est de :',['stabiliser et amortir l\'encéphale et la moelle','produire des hormones','transmettre l\'influx nerveux']]
+];
+const ORDER = ['Dendrites','Corps cellulaire','Axone','Boutons terminaux','Fente synaptique','Récepteur du neurone suivant'];
+const CASES = [
+ {q:'Mme R. a fait un AVC dans le lobe occipital. Elle se cogne aux meubles et dit qu\'elle « voit mal ». Pourquoi ? Que fais-tu ?',k:['Le lobe occipital porte le centre de la vision','Le déficit est visuel, pas moteur','Sécuriser la chambre, dégager le passage','Annoncer ce qu\'on fait, se placer là où elle voit le mieux (complément)']},
+ {q:'M. T. bouge son bras mais ne le sent plus après un AVC. Quel lobe ? Quelle voie ? Quel risque ?',k:['Lobe pariétal (sensibilité, derrière le sillon central)','L\'information sensitive (afférente) arrive, mais l\'aire de la sensibilité ne la traite plus','Risque de brûlure ou de blessure sans douleur','Surveiller la peau, contrôler la température de l\'eau']},
+ {q:'Un résident a de la fièvre, un fort mal de tête et la nuque raide. Quelle structure suspectes-tu ? Que fais-tu ?',k:['Les méninges : penser méningite (complément)','C\'est une urgence','Alerter tout de suite l\'infirmière ou le médecin','Appliquer les mesures d\'hygiène et d\'isolement selon le protocole (complément)']},
+ {q:'Après un AVC, M. B. ne peut plus lever le bras droit. Quelle partie du cerveau est en cause ?',k:['L\'aire motrice du lobe frontal (devant le sillon central)','Les voies efférentes (motrices)','Côté gauche du cerveau, car les voies se croisent (complément hors manuel)','Prévenir les chutes, aider sans faire à sa place']},
+ {q:'Mme L. entend qu\'on lui parle mais semble ne pas comprendre les mots. Quel lobe peut être touché ?',k:['Le lobe temporal : l\'aire sensorielle du langage, qui comprend les mots entendus. L\'audition elle-même est intacte (complément)','Parler lentement, phrases courtes','S\'aider de gestes et d\'images','Le signaler dans la transmission']},
+ {q:'Une cliente atteinte de sclérose en plaques fatigue vite et trébuche. Quel lien avec le neurone ?',k:['La gaine de myéline est abîmée (complément, à confirmer avec la formatrice)','Le signal passe mal ou plus lentement le long de l\'axone','Prévoir des pauses','Prévenir les chutes']}
+];
+
+/* ---------- État ---------- */
+const KEY='sn_cfc_v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.diag=S.diag||{}; S.quiz=S.quiz||{}; S.cases=S.cases||{}; S.exam=S.exam||[]; S.order=S.order||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=arr=>[...new Set(arr.map(r=>r.d))];
+
+/* ---------- Correction souple ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[()'’\-.,;:]/g,' ').replace(/\b(le|la|les|l|un|une|des|du|de)\b/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function best(x,item){return Math.min(...[item.a,...(item.alt||[])].map(c=>lev(norm(c),x)))}
+function isOk(input,item,sibs){const x=norm(input);if(!x)return false;const cands=[item.a,...(item.alt||[])].map(norm);if(cands.includes(x))return true;const others=(sibs||[]).filter(o=>o!==item);if(others.some(o=>[o.a,...(o.alt||[])].map(norm).includes(x)))return false;const mine=best(x,item);if(others.some(o=>best(x,o)<=mine))return false;return cands.some(c=>{const tol=c.length>=10?2:c.length>=6?1:0;return lev(c,x)<=tol})}
+
+let timerId=null;
+/* ---------- Niveaux ---------- */
+const need=n=>Math.ceil(n*0.9);
+function lv(){
+ const r={};
+ const q1=S.quiz.L1||[]; r[1]=q1.some(x=>x.s>=15);
+ r[2]=r[1]&&DIAGS.every(d=>(S.diag[d.id]?.bank||[]).some(x=>x.s>=x.t-1));
+ r[3]=r[2]&&DIAGS.every(d=>days((S.diag[d.id]?.mem||[]).filter(x=>x.s>=need(x.t))).length>=2);
+ const q4ok=days((S.quiz.L4||[]).filter(x=>x.s>=10)); const ordOk=days(S.order.filter(x=>x.ok));
+ r[4]=r[3]&&q4ok.length>=2&&ordOk.length>=1;
+ r[5]=r[4]&&Object.keys(S.cases).length>=CASES.length&&S.exam.some(x=>x.s>=16);
+ return r;
+}
+const LEVELS=[
+ {n:1,t:'Repères',goal:'Le vocabulaire de base',rule:'15/16 au quiz'},
+ {n:2,t:'Schémas guidés',goal:'Placer les mots avec une liste',rule:'chaque schéma : au plus 1 erreur'},
+ {n:3,t:'De mémoire',goal:'Écrire les mots sans aide',rule:'chaque schéma : 90 %, deux jours différents'},
+ {n:4,t:'Comprendre',goal:'Relier structure et fonction',rule:'10/12 deux jours différents + l\'ordre du signal'},
+ {n:5,t:'Prête pour l\'examen',goal:'Cas de soins et examen blanc',rule:'6 cas travaillés + 16/20 à l\'examen blanc'}
+];
+let cur=0; // 0 = accueil
+
+function renderNav(){
+ const r=lv(); const el=document.getElementById('levels'); el.innerHTML='';
+ const home=document.createElement('button'); home.innerHTML='<span class="n">Départ</span><span class="t">Accueil et plan</span><span class="s">date d\'examen, méthode</span>';
+ if(cur===0)home.classList.add('cur'); home.onclick=()=>{cur=0;render()}; el.appendChild(home);
+ LEVELS.forEach(L=>{const b=document.createElement('button');const open=L.n===1||r[L.n-1]||S.preview;
+  b.innerHTML=`<span class="n">Niveau ${L.n}</span><span class="t">${L.t}</span><span class="s">${r[L.n]?'Validé':open?L.rule:'Se débloque après le niveau '+(L.n-1)}</span>`;
+  if(r[L.n])b.classList.add('done'); if(!open)b.classList.add('locked'); if(cur===L.n)b.classList.add('cur');
+  b.onclick=()=>{if(!open)return;cur=L.n;render()}; el.appendChild(b)});
+}
+
+/* ---------- Vues ---------- */
+const V=()=>document.getElementById('view');
+function render(){clearInterval(timerId);renderNav();({0:home,1:lvl1,2:()=>lvlDiag(2),3:()=>lvlDiag(3),4:lvl4,5:lvl5})[cur]();window.scrollTo(0,0)}
+
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+const fmt=d=>d.toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'});
+function home(){
+ const r=lv(); const done=Object.values(r).filter(Boolean).length;
+ const start=S.start||today();
+ let plan=[[0,'Niveau 1 + schémas 1, 2, 4, 5 en mode guidé (20 min)'],[1,'5 min : refaire de mémoire les schémas d\'hier. Puis schémas 8, 9, 18 en mode guidé'],[3,'Niveau 3 : tous les schémas de mémoire, dans le désordre (15 min)'],[5,'Seulement ce qui était faux (5 min, au téléphone)'],[7,'Niveau 3 deuxième passage + niveau 4. Explique à voix haute à un proche le trajet du message, de la peau au muscle'],[10,'Niveau 4 deuxième jour + niveau 5 : cas de soins et examen blanc']];
+ let exam=S.examDate?new Date(S.examDate):null; let squeeze='';
+ if(exam){const span=Math.round((exam-new Date(start))/864e5);if(span>0&&span<11){let prev=-1;plan=plan.map(([d,t])=>{let x=Math.round(d*(span-1)/10);if(span>=6&&x<=prev)x=prev+1;prev=x;return [x,t]});squeeze='<p class="note">Ton examen est proche : le plan est resserré. Garde au moins un jour entre deux passages de mémoire.</p>'}}
+ V().innerHTML=`
+ <section class="card"><h2>Bienvenue</h2>
+  <p>Ce cours couvre les pages du manuel sur le système nerveux : SNC et SNP, le neurone, la synapse, l'encéphale, les lobes et les méninges. Il est fait pour des séances courtes : <b>tu essaies d'abord de mémoire, puis tu corriges</b>. C'est cet effort qui fait retenir, bien plus que relire.</p>
+  <div class="bar"><i style="width:${done*20}%"></i></div><p class="small mut">${done} niveau(x) validé(s) sur 5</p>
+  <p><label>Date de mon examen : <input type="date" id="exd" value="${S.examDate||''}"></label></p>
+  <button class="b" onclick="cur=1;render()">Commencer le niveau 1</button>
+ </section>
+ <section class="card"><h2>Mon plan de révision</h2>${squeeze}
+  <table class="plan"><tr><th>Quand</th><th>Quoi</th></tr>${plan.map(([d,t])=>`<tr><td>${fmt(addDays(start,d))}</td><td>${t}</td></tr>`).join('')}</table>
+  <p class="small mut">Le même moment chaque jour, un minuteur de 15 minutes, et c'est parti. Si tu rates un jour, tu reprends le lendemain : rien n'est perdu.</p>
+ </section>
+ <section class="card"><h2>Les 6 images à garder en tête</h2>
+  <ol>
+   <li><b>La maison électrique.</b> SNC = le tableau électrique (encéphale + moelle). SNP = les câbles dans les murs.</li>
+   <li><b>L'autoroute à deux voies.</b> Afférent = A comme « Arrive » au centre (sentir). Efférent = E comme « Exécute » (bouger).</li>
+   <li><b>Le chargeur de téléphone.</b> Dendrites = les branches qui captent, corps = le boîtier, axone = le câble, myéline = le plastique isolant, boutons terminaux = la fiche. Ordre : « <b>D</b>is <b>C</b>omment <b>A</b>ller au <b>B</b>out ».</li>
+   <li><b>Deux maisons et une rue.</b> Le bouton terminal lance des colis (neurotransmetteurs) par-dessus la rue (fente synaptique) vers la boîte aux lettres d'en face (récepteur). Dans le câble c'est électrique, entre deux câbles c'est chimique.</li>
+   <li><b>Toucher sa tête.</b> Front = Frontal = Faire (aire motrice). Sommet = Pariétal = Palper (sensibilité). Tempe = Temporal = Téléphone (audition). Arrière du crâne = Occipital = Œil (vision). Devant le sillon central on agit, derrière on sent.</li>
+   <li><b>D-A-P, du dehors au plus profond.</b> Dure-mère (le cuir), Arachnoïde (la toile d'araignée, avec le liquide qui amortit), Pie-mère (le film collé au cerveau).</li>
+  </ol>
+ </section>
+ <section class="card"><details><summary>Le jeu du miroir : le Sagittaire</summary>
+  <p class="small">L'astrologie n'a pas de base scientifique ; c'est un jeu pour se regarder, pas un diagnostic. Le cours, lui, repose sur des méthodes d'apprentissage reconnues.</p>
+  <table class="plan">
+   <tr><th>Ce que la tradition dit du Sagittaire</th><th>Ce que le cours en fait</th></tr>
+   <tr><td>Veut savoir à quoi ça sert</td><td>Chaque schéma commence par « au lit du patient »</td></tr>
+   <tr><td>Aime voir le tableau d'ensemble</td><td>On part de la maison électrique avant les détails</td></tr>
+   <tr><td>Enthousiaste, n'aime pas rester assise longtemps</td><td>Séances de 15 à 25 minutes, on se touche la tête pour les lobes</td></tr>
+   <tr><td>Franche et directe</td><td>Correction nette : juste ou faux, avec la bonne réponse</td></tr>
+   <tr><td>Indépendante</td><td>Tu choisis l'ordre des schémas dans chaque niveau</td></tr>
+   <tr><td>Point de vigilance : la répétition l'ennuie</td><td>La répétition prend la forme de défis et de niveaux</td></tr>
+  </table>
+  <p><b>Et toi : est-ce que tu t'y reconnais ?</b> Ce qui compte, c'est ce que tu sais de ta façon d'apprendre. Si le portrait ne te ressemble pas, garde la méthode et oublie le portrait.</p>
+ </details></section>
+ <section class="card"><h2>Ce que ce cours ne couvre pas</h2>
+  <p class="small">Cette fiche ne couvre pas les figures 3 et 10 à 17 du manuel. Demande à ta formatrice si elles sont à l'examen. Les phrases marquées « complément » vont au-delà de ces pages.</p>
+ </section>`;
+ document.getElementById('exd').onchange=e=>{S.examDate=e.target.value;if(!S.start)S.start=today();save();render()};
+ if(!S.start){S.start=today();save()}
+}
+
+function quizBlock(bank,key,passMsg,onDone){
+ const items=shuffle(bank.map((q,i)=>({q:q[0],opts:shuffle(q[1].map((o,j)=>({o,ok:j===0}))),i})));
+ const wrap=document.createElement('div');
+ items.forEach((it,n)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<div><b>${n+1}.</b> ${it.q}</div><div class="opts">${it.opts.map((o,j)=>`<label><input type="radio" name="${key}${n}" value="${j}"> ${o.o}</label>`).join('')}</div>`;wrap.appendChild(d)});
+ const btn=document.createElement('button');btn.className='b';btn.textContent='Corriger';
+ const out=document.createElement('p');
+ btn.onclick=()=>{let s=0;items.forEach((it,n)=>{const labs=wrap.querySelectorAll(`input[name="${key}${n}"]`);labs.forEach((inp,j)=>{const L=inp.parentElement;L.classList.remove('ok','ko');if(it.opts[j].ok)L.classList.add('ok');else if(inp.checked)L.classList.add('ko')});const c=[...labs].findIndex(x=>x.checked);if(c>=0&&it.opts[c].ok)s++});
+  out.innerHTML=`<b>Score : ${s}/${items.length}.</b> ${passMsg(s)}`;btn.disabled=true;onDone(s,items.length);renderNav();const again=document.createElement('button');again.className='b sec';again.textContent='Recommencer';again.onclick=()=>render();out.appendChild(document.createElement('br'));out.appendChild(again)};
+ wrap.appendChild(btn);wrap.appendChild(out);return wrap;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function lvl1(){
+ V().innerHTML=`<section class="card"><h2>Niveau 1 : Repères</h2><p>16 questions sur le vocabulaire de base. Si tu ne sais pas, choisis quand même : tu verras la bonne réponse. Ce premier passage sert aussi à voir ce que tu sais déjà.</p><p class="small mut">Validation : 15/16. Tu peux recommencer après 10 minutes, les questions changent d'ordre.</p><div id="qz"></div></section>`;
+ document.getElementById('qz').appendChild(quizBlock(Q1,'q1',s=>s>=15?'Niveau 1 validé. Les schémas guidés sont ouverts.':'Relis les réponses en vert, fais une pause de 10 minutes, puis recommence.',(s,t)=>{(S.quiz.L1=S.quiz.L1||[]).push({d:today(),s,t});save()}));
+}
+
+let dSel='f1', dMode='learn';
+function lvlDiag(level){
+ const modes=level===2?[['learn','Apprendre (réponses visibles)'],['bank','Avec la liste de mots']]:[['mem','De mémoire'],['memx','De mémoire, numéros mélangés']];
+ if(!modes.some(m=>m[0]===dMode))dMode=modes[0][0];
+ const r=lv();
+ V().innerHTML=`<section class="card"><h2>Niveau ${level} : ${LEVELS[level-1].t}</h2>
+ <p>${level===2?'D\'abord « Apprendre » pour voir les réponses avec leur image, puis « Avec la liste de mots » pour valider. Pour chaque schéma : au plus une erreur.':'Écris les mots sans aide. Les fautes d\'accent et petites fautes de frappe sont acceptées. Pour chaque schéma : 90 % juste, à deux jours différents. Le mode « numéros mélangés » change la place des numéros : tu ne peux pas te fier à l\'ordre.'}</p>
+ <div class="tabs" id="dtabs"></div><div class="tabs" id="mtabs"></div><div id="dzone"></div></section>`;
+ const dt=document.getElementById('dtabs');
+ DIAGS.forEach(d=>{const st=S.diag[d.id]||{};const ok=level===2?(st.bank||[]).some(x=>x.s>=x.t-1):days((st.mem||[]).filter(x=>x.s>=need(x.t))).length;
+  const b=document.createElement('button');b.innerHTML=`${d.fig} ${d.title}${level===2?(ok?' <span class="pill ok">validé</span>':''):` <span class="pill ${ok>=2?'ok':''}">${Math.min(ok,2)}/2 jours</span>`}`;
+  if(d.id===dSel)b.classList.add('on');b.onclick=()=>{dSel=d.id;lvlDiag(level)};dt.appendChild(b)});
+ const mt=document.getElementById('mtabs');
+ modes.forEach(([m,l])=>{const b=document.createElement('button');b.textContent=l;if(m===dMode)b.classList.add('on');b.onclick=()=>{dMode=m;lvlDiag(level)};mt.appendChild(b)});
+ drawDiag(DIAGS.find(d=>d.id===dSel),dMode,level);
+}
+
+function svgFor(d,labels,cls){
+ // labels[i] = displayed number for point i
+ const pts=d.pts.map((p,i)=>`<line class="lead" x1="${p.x}" y1="${p.y}" x2="${p.px}" y2="${p.py}"/><circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#333"/>`).join('');
+ const nums=d.pts.map((p,i)=>`<g class="num ${cls?cls[i]||'':''}"><circle cx="${p.px}" cy="${p.py}" r="11"/><text x="${p.px}" y="${p.py}">${labels[i]}</text></g>`).join('');
+ return `<svg class="dg" viewBox="0 0 420 300" role="img" aria-label="${d.title}">${d.svg}${pts}${nums}</svg>`;
+}
+
+function drawDiag(d,mode,level){
+ const z=document.getElementById('dzone');
+ const n=d.ans.length;
+ let perm=[...Array(n).keys()]; // perm[k] = point index shown as number k+1
+ if(mode==='memx')perm=shuffle(perm);
+ const labelOf=Array(n);perm.forEach((pi,k)=>labelOf[pi]=k+1);
+ const items=perm.map(pi=>({pi,item:d.ans[pi]}));
+ let list='';
+ if(mode==='learn'){
+  list=items.map((x,k)=>`<li><span class="k">${k+1}</span><div class="body"><b>${x.item.a}</b><div class="img">${x.item.img}</div></div></li>`).join('');
+ }else if(mode==='bank'){
+  const bank=shuffle(d.ans.map(a=>a.a));
+  list=items.map((x,k)=>`<li><span class="k">${k+1}</span><div class="body"><select data-k="${k}"><option value="">choisir…</option>${bank.map(b=>`<option>${b}</option>`).join('')}</select><div class="res" id="r${k}"></div></div></li>`).join('');
+ }else{
+  list=items.map((x,k)=>`<li><span class="k">${k+1}</span><div class="body"><input data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ta réponse"><div class="res" id="r${k}"></div></div></li>`).join('');
+ }
+ z.innerHTML=`<p class="small"><b>Au lit du patient :</b> ${d.why}</p>
+  <div class="diagwrap"><div id="svgbox">${svgFor(d,labelOf)}</div>
+  <div><ol class="ans">${list}</ol>
+  ${mode==='learn'?'<p class="small mut">Regarde, dis les mots à voix haute en touchant chaque numéro, puis passe à « Avec la liste de mots ».</p>':'<button class="b" id="chk">Corriger</button><div id="sc"></div>'}
+  </div></div>
+  <p class="small mut">Schéma redessiné et simplifié d'après ${d.fig} du manuel.</p>`;
+ if(mode==='learn')return;
+ document.getElementById('chk').onclick=()=>{
+  const cls=Array(n);let s=0;const marks=[];
+  items.forEach((x,k)=>{const el=z.querySelector(`[data-k="${k}"]`);const v=el.value;const ok=mode==='bank'?v===x.item.a:isOk(v,x.item,d.ans);
+   marks[k]=ok;if(ok)s++;cls[x.pi]=ok?'ok':'ko';el.disabled=true;
+   const r=document.getElementById('r'+k);r.className='res '+(ok?'ok':'ko');
+   r.innerHTML=ok?`Juste : ${x.item.a}`:`Réponse : <b>${x.item.a}</b> <span class="img">(${x.item.img})</span>${mode!=='bank'&&v.trim()?` <button class="b sec" data-ov="${k}" style="padding:2px 8px;font-size:.8rem">J'avais juste</button>`:''}`});
+  document.getElementById('svgbox').innerHTML=svgFor(d,labelOf,cls);
+  const key=mode==='bank'?'bank':'mem';const st=S.diag[d.id]=S.diag[d.id]||{};(st[key]=st[key]||[]).push({d:today(),s,t:n});save();
+  const rec=st[key][st[key].length-1];
+  const msg=()=>{const goal=key==='bank'?n-1:need(n);document.getElementById('sc').innerHTML=`<p><b>${rec.s}/${n}</b> ${rec.s>=goal?'Réussi pour ce schéma.':'Pas encore : refais-le plus tard en te concentrant sur tes erreurs.'}${key==='mem'&&rec.s>=goal?' Reviens un autre jour pour le deuxième passage.':''}</p><button class="b sec" id="again">Recommencer</button>`;document.getElementById('again').onclick=()=>lvlDiag(level);renderNav()};
+  msg();
+  z.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const k=+b.dataset.ov;if(marks[k])return;marks[k]=true;rec.s++;rec.ov=(rec.ov||0)+1;save();cls[items[k].pi]='ok';document.getElementById('svgbox').innerHTML=svgFor(d,labelOf,cls);const r=document.getElementById('r'+k);r.className='res ok';r.textContent='Accepté : '+items[k].item.a;msg()});
+  document.getElementById('chk').disabled=true;
+ };
+}
+
+function lvl4(){
+ const od=days((S.quiz.L4||[]).filter(x=>x.s>=10)).length;
+ V().innerHTML=`<section class="card"><h2>Niveau 4 : Comprendre</h2><p>Relier chaque structure à sa fonction. Validation : 10/12 à deux jours différents (${Math.min(od,2)}/2), plus l'exercice du trajet du signal.</p>
+ <h3>A. Le trajet du signal</h3><p class="small">Clique les étapes dans l'ordre, du neurone qui reçoit au neurone suivant.</p><div class="order" id="ord"></div>
+ <h3>B. Questions</h3><div id="qz"></div></section>`;
+ const o=document.getElementById('ord');let picked=[];const pool=shuffle(ORDER);
+ const draw=()=>{o.innerHTML=`<div class="picked">${picked.map((p,i)=>`${i+1}. ${p}`).join(' → ')||'<span class="mut small">ton ordre apparaît ici</span>'}</div>`+pool.filter(p=>!picked.includes(p)).map(p=>`<button>${p}</button>`).join('')+(picked.length?'<br><button class="b sec" id="ordr">Effacer</button>':'');
+  o.querySelectorAll('button:not(#ordr)').forEach(b=>b.onclick=()=>{picked.push(b.textContent);if(picked.length===ORDER.length){const ok=picked.every((p,i)=>p===ORDER[i]);S.order.push({d:today(),ok});save();renderNav();o.innerHTML=`<div class="picked">${picked.join(' → ')}</div><p class="res ${ok?'ok':'ko'}">${ok?'Juste. Dans le neurone : électrique. À la fente synaptique : chimique.':'Pas tout à fait. Ordre juste : '+ORDER.join(' → ')}</p><button class="b sec" id="ordr2">Recommencer</button>`;document.getElementById('ordr2').onclick=()=>{picked=[];draw()}}else draw()});
+  const er=document.getElementById('ordr');if(er)er.onclick=()=>{picked=[];draw()}};
+ draw();
+ document.getElementById('qz').appendChild(quizBlock(Q4,'q4',s=>s>=10?'Réussi pour aujourd\'hui. Refais-le un autre jour pour valider.':'Relis les réponses en vert et réessaie demain.',(s,t)=>{(S.quiz.L4=S.quiz.L4||[]).push({d:today(),s,t});save()}));
+}
+
+function lvl5(){
+ clearInterval(timerId);
+ V().innerHTML=`<section class="card"><h2>Niveau 5 : Prête pour l'examen</h2>
+ <h3>A. Cas de soins</h3><p class="small">Réponds d'abord dans ta tête ou sur papier, puis ouvre les points attendus et coche honnêtement ceux que tu avais. Ces cas appliquent le chapitre à des situations de soins ; ce qui dépasse le manuel est marqué « complément ».</p><div id="cs"></div>
+ <h3>B. Examen blanc</h3><p class="small">20 questions tirées au hasard, 25 minutes. Validation : 16/20. Si tu échoues, tu peux le repasser le lendemain : les questions changent d'ordre et en partie de contenu.</p>
+ <button class="b" id="go">Lancer l'examen blanc</button> <span class="timer" id="tm"></span><div id="ex"></div></section>`;
+ const cs=document.getElementById('cs');
+ CASES.forEach((c,i)=>{const st=S.cases[i];const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>Cas ${i+1}.</b> ${c.q}${st!==undefined?` <span class="pill ok">fait : ${st}/${c.k.length}</span>`:''}</p><details><summary>Voir les points attendus</summary>${c.k.map((k,j)=>`<label style="display:block"><input type="checkbox" data-c="${i}"> ${k}</label>`).join('')}<button class="b sec" data-save="${i}">J'ai fait ce cas</button></details>`;
+  cs.appendChild(d)});
+ cs.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const i=+b.dataset.save;S.cases[i]=cs.querySelectorAll(`[data-c="${i}"]:checked`).length;save();lvl5();renderNav()});
+ document.getElementById('go').onclick=()=>{
+  const pool=shuffle([...Q1,...Q4]).slice(0,20);const ex=document.getElementById('ex');ex.innerHTML='';
+  let left=25*60;clearInterval(timerId);const tm=document.getElementById('tm');
+  const block=quizBlock(pool,'qx',s=>s>=16?'Examen blanc réussi.':'Regarde les erreurs, révise ces points et repasse-le demain.',(s,t)=>{clearInterval(timerId);tm.textContent='';S.exam.push({d:today(),s,t});save()});
+  ex.appendChild(block);
+  timerId=setInterval(()=>{left--;tm.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left<=0){clearInterval(timerId);block.querySelector('button.b').click()}},1000);
+ };
+}
+
+/* ---------- Pied de page ---------- */
+document.getElementById('exp').onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));prompt('Copie ce code et garde-le (message, note) :',code)};
+document.getElementById('imp').onclick=()=>{const c=prompt('Colle ton code de progression :');if(!c)return;try{S=JSON.parse(decodeURIComponent(escape(atob(c.trim()))))||{};S.diag=S.diag||{};S.quiz=S.quiz||{};S.cases=S.cases||{};S.exam=S.exam||[];S.order=S.order||[];save();render()}catch(e){alert('Code illisible.')}};
+document.getElementById('prev').onclick=()=>{S.preview=!S.preview;save();render()};
+document.getElementById('prt').onclick=()=>{
+ const w=V();w.innerHTML=DIAGS.map(d=>{const lab=d.ans.map((_,i)=>i+1);return `<section class="card printpage"><h2>${d.fig} – ${d.title}</h2>${svgFor(d,lab)}<p>${d.ans.map((_,i)=>`${i+1}. ______________________`).join('<br>')}</p></section>`}).join('')+
+ `<section class="card"><h2>Corrigé</h2>${DIAGS.map(d=>`<h3>${d.fig} – ${d.title}</h3><ol>${d.ans.map(a=>`<li><b>${a.a}</b> <span class="img">(${a.img})</span></li>`).join('')}</ol>`).join('')}</section>`;
+ setTimeout(()=>window.print(),300);
+};
+render();
+</script>
+</body>
+</html>
