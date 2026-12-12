@@ -69,6 +69,7 @@ summary{cursor:pointer;font-weight:600}
 .order .picked{min-height:40px;border:1px dashed var(--line);border-radius:8px;padding:6px;margin:6px 0}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
 .note{border-left:3px solid var(--warn);padding:6px 10px;background:#fff8ea;font-size:.9rem;margin:8px 0}
+.chk{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;background:#fafbfd}.chk b{display:block;margin-bottom:4px}.chk button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 10px;margin:3px 4px 3px 0;cursor:pointer}.chk button.ok{border-color:var(--ok);color:var(--ok);background:#eef8f2}.chk .go{border-color:var(--acc);background:var(--acc);color:#fff}
 footer{max-width:900px;margin:0 auto;padding:10px 16px 40px;color:var(--mut);font-size:.82rem}
 @media print{
   header,nav.levels,.noprint,button{display:none!important}
@@ -143,7 +144,8 @@ const LEVELS=[
  {n:5,t:'Prête pour l\'évaluation',rule:'16/20 à l\'examen blanc'}];
 let cur=0;
 
-function renderNav(){
+let refreshChk=null;
+function renderNav(){if(refreshChk)setTimeout(refreshChk,0);
  const r=lv(),el=document.getElementById('levels');el.innerHTML='';
  const h=document.createElement('button');h.innerHTML=`<span class="n">Départ</span><span class="t">Accueil et plan</span><span class="s">${S.setupDone?'date, agenda, méthode':'à régler d\'abord'}</span>`;
  if(cur===0)h.classList.add('cur');h.onclick=()=>{cur=0;render()};el.appendChild(h);
@@ -154,7 +156,18 @@ function renderNav(){
   b.onclick=()=>{if(!open)return;cur=L.n;render()};el.appendChild(b)});
 }
 const V=()=>document.getElementById('view');
-function render(){clearInterval(timerId);if(!S.setupDone)cur=0;renderNav();({0:home,c:cards,1:lvl1,2:lvl2,3:lvl3,4:lvl4,5:lvl5})[cur]();window.scrollTo(0,0)}
+function render(){clearInterval(timerId);refreshChk=null;if(!S.setupDone)cur=0;renderNav();({0:home,c:cards,1:lvl1,2:lvl2,3:lvl3,4:lvl4,5:lvl5})[cur]();
+ if(cur>=1&&cur<=4){const sec=V().querySelector('section.card');const div=document.createElement('div');div.className='chk';div.id='chkbox';sec.insertBefore(div,sec.children[2]||null);const L=cur;refreshChk=()=>chkLevel(L);chkLevel(L)}
+ window.scrollTo(0,0)}
+function chkLevel(L){const el=document.getElementById('chkbox');if(!el)return;const goT=id=>()=>{tSel=id;render()};let items=[];
+ if(L===1)items=THEMES.map(T=>[T.short||T.title,(S.q1[T.id]||[]).some(x=>pct(x.s,x.t)),goT(T.id)]);
+ if(L===2)items=THEMES.map(T=>[T.short||T.title,(S.voc[T.id]||[]).some(x=>x.err<=1),goT(T.id)]);
+ if(L===3)items=HASCALC?CALCS.map(([k,t])=>{const n=(S.calc[k]||[]).filter(x=>x.ok).length;return [t+' ('+Math.min(n,2)+'/2)',n>=2,()=>{cSel=k;cur3=null;render()}]}):THEMES.map(T=>[T.short||T.title,sess((S.mem[T.id]||[]).filter(x=>pct(x.s,x.t)))>=(express()?1:2),goT(T.id)]);
+ if(L===4){items=THEMES.map(T=>['Explications '+(T.short||T.title),T.explain.every((_,i)=>(S.expl[T.id+'_'+i]||0)>=2),goT(T.id)]);const n=sess(S.q4.filter(x=>pct(x.s,x.t))),need=express()?1:2;items.push(['Quiz d\'application ('+Math.min(n,need)+'/'+need+')',n>=need,()=>document.getElementById('qz').scrollIntoView({behavior:'smooth'})])}
+ const left=items.filter(x=>!x[1]).length;el.innerHTML='<b>Pour valider ce niveau : '+(left?left+' étape(s) restante(s)':'tout est fait ✓ Le niveau suivant est ouvert.')+'</b>';
+ items.forEach(([t,ok,go])=>{const b=document.createElement('button');b.className=ok?'ok':'';b.textContent=(ok?'✓ ':'○ ')+t;b.onclick=go;el.appendChild(b)});
+ const nx=items.find(x=>!x[1]);const b=document.createElement('button');b.className='go';
+ if(nx){b.textContent='Aller à la suivante →';b.onclick=nx[2]}else if(L<5){b.textContent='Passer au niveau '+(L+1)+' →';b.onclick=()=>{cur=L+1;render()}}else return;el.appendChild(b)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const tabsHtml=(id,sel,extra)=>`<div class="tabs">${THEMES.map(T=>`<button data-t="${T.id}" class="${T.id===sel?'on':''}">${esc(T.short||T.title)} ${extra?extra(T):''}</button>`).join('')}</div>`;
 function bindTabs(fn){V().querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>fn(b.dataset.t))}

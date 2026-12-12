@@ -69,6 +69,7 @@ summary{cursor:pointer;font-weight:600}
 .order .picked{min-height:40px;border:1px dashed var(--line);border-radius:8px;padding:6px;margin:6px 0}
 .timer{font-weight:700;font-variant-numeric:tabular-nums}
 .note{border-left:3px solid var(--warn);padding:6px 10px;background:#fff8ea;font-size:.9rem;margin:8px 0}
+.chk{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;background:#fafbfd}.chk b{display:block;margin-bottom:4px}.chk button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 10px;margin:3px 4px 3px 0;cursor:pointer}.chk button.ok{border-color:var(--ok);color:var(--ok);background:#eef8f2}.chk .go{border-color:var(--acc);background:var(--acc);color:#fff}
 footer{max-width:900px;margin:0 auto;padding:10px 16px 40px;color:var(--mut);font-size:.82rem}
 @media print{
   header,nav.levels,.noprint,button{display:none!important}
@@ -284,7 +285,8 @@ const LEVELS=[
 ];
 let cur=0; // 0 = accueil
 
-function renderNav(){
+let refreshChk=null;
+function renderNav(){if(refreshChk)setTimeout(refreshChk,0);
  const r=lv(); const el=document.getElementById('levels'); el.innerHTML='';
  const home=document.createElement('button'); home.innerHTML='<span class="n">Départ</span><span class="t">Accueil et plan</span><span class="s">date d\'examen, méthode</span>';
  if(cur===0)home.classList.add('cur'); home.onclick=()=>{cur=0;render()}; el.appendChild(home);
@@ -296,7 +298,7 @@ function renderNav(){
 
 /* ---------- Vues ---------- */
 const V=()=>document.getElementById('view');
-function render(){clearInterval(timerId);renderNav();({0:home,1:lvl1,2:()=>lvlDiag(2),3:()=>lvlDiag(3),4:lvl4,5:lvl5})[cur]();window.scrollTo(0,0)}
+function render(){clearInterval(timerId);refreshChk=null;renderNav();({0:home,1:lvl1,2:()=>lvlDiag(2),3:()=>lvlDiag(3),4:lvl4,5:lvl5})[cur]();window.scrollTo(0,0)}
 
 function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
 const fmt=d=>d.toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'});
@@ -365,13 +367,15 @@ function lvl1(){
 }
 
 let dSel='f31', dMode='learn';
+function chkDiag(level){const el=document.getElementById('chkbox');if(!el)return;const items=DIAGS.map(d=>{const st=S.diag[d.id]||{};const ok=level===2?(st.bank||[]).some(x=>x.s>=x.t-1):sess((st.mem||[]).filter(x=>x.s>=goalOf(d,x.t)))>=2;return [d.title,ok,()=>{dSel=d.id;dMode=level===2?'bank':'mem';lvlDiag(level)}]});if(level===2)items.push(['Trajet du bol (en bas de la page)',S.order.some(x=>x.ok),()=>document.getElementById('ord').scrollIntoView({behavior:'smooth'})]);const left=items.filter(x=>!x[1]).length;el.innerHTML='<b>Pour valider ce niveau'+(level===2?' (mode « Avec la liste de mots »)':' (mode « De mémoire »)')+' : '+(left?left+' étape(s) restante(s)':'tout est fait ✓ Le niveau suivant est ouvert.')+'</b>';items.forEach(([t,ok,go],i)=>{const b=document.createElement('button');b.className=ok?'ok':'';b.textContent=(ok?'✓ ':'○ ')+t;b.onclick=go;el.appendChild(b)});const nx=items.find(x=>!x[1]);if(nx){const g=document.createElement('button');g.className='go';g.textContent='Aller à la suivante →';g.onclick=nx[2];el.appendChild(g)}else{const g=document.createElement('button');g.className='go';g.textContent='Passer au niveau '+(level+1)+' →';g.onclick=()=>{cur=level+1;render()};el.appendChild(g)}}
 function lvlDiag(level){
+ refreshChk=()=>chkDiag(level);setTimeout(()=>chkDiag(level),0);
  const modes=level===2?[['learn','Apprendre (réponses visibles)'],['bank','Avec la liste de mots']]:[['mem','De mémoire'],['memx','De mémoire, numéros mélangés']];
  if(!modes.some(m=>m[0]===dMode))dMode=modes[0][0];
  const r=lv();
  V().innerHTML=`<section class="card"><h2>Niveau ${level} : ${LEVELS[level-1].t}</h2>
  <p>${level===2?'D\'abord « Apprendre » pour voir les réponses avec leur image, puis « Avec la liste de mots » pour valider. Pour chaque schéma : au plus une erreur.':'Écris les mots sans aide. Les fautes d\'accent et petites fautes de frappe sont acceptées. Pour chaque schéma : 90 % juste, en ${gapTxt()}. Le mode « numéros mélangés » change la place des numéros : tu ne peux pas te fier à l\'ordre.'}</p>
- <div class="tabs" id="dtabs"></div><div class="tabs" id="mtabs"></div><div id="dzone"></div>${level===2?'<h3>Le trajet du bol alimentaire</h3><p class="small">Clique les étapes dans le bon ordre, de la bouche jusqu’à l’anus.</p><div class="order" id="ord"></div>':''}</section>`;
+ <div class="chk" id="chkbox"></div><div class="tabs" id="dtabs"></div><div class="tabs" id="mtabs"></div><div id="dzone"></div>${level===2?'<h3>Le trajet du bol alimentaire</h3><p class="small">Clique les étapes dans le bon ordre, de la bouche jusqu’à l’anus.</p><div class="order" id="ord"></div>':''}</section>`;
  const dt=document.getElementById('dtabs');
  DIAGS.forEach(d=>{const st=S.diag[d.id]||{};const ok=level===2?(st.bank||[]).some(x=>x.s>=x.t-1):sess((st.mem||[]).filter(x=>x.s>=goalOf(d,x.t)));
   const b=document.createElement('button');b.innerHTML=`${d.fig} ${d.title}${level===2?(ok?' <span class="pill ok">validé</span>':''):` <span class="pill ${ok>=2?'ok':''}">${Math.min(ok,2)}/2 passages</span>`}`;
