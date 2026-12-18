@@ -125,7 +125,7 @@ function sess(arr){const ts=arr.map(r=>r.ts||Date.parse(r.d+'T12:00')).sort((a,b
 
 /* ---------- Niveaux ---------- */
 const pct=(s,t)=>s>=Math.ceil(t*0.8);
-const ALL_CALCS={voiture:['Coût mensuel d\'une voiture','lcr'],frais:['Frais médicaux à ta charge','lamal'],garantie:['Garantie de loyer maximale','bail'],succ:['Succession : patrimoine net et partage','succ']};
+const ALL_CALCS={voiture:['Coût mensuel d\'une voiture','lcr'],frais:['Frais médicaux à ta charge','lamal'],garantie:['Garantie de loyer maximale','bail'],succ:['Succession : patrimoine net et partage','succ'],imc:['IMC (indice de masse corporelle)','hta_def'],mesures:['Pouls et respiration par minute','sv_pt']};
 const CALCS=(COURSE.calcs||[]).map(k=>[k,ALL_CALCS[k][0],ALL_CALCS[k][1]]);
 const HASCALC=CALCS.length>0;
 function lv(){const r={};
@@ -338,8 +338,10 @@ function lvl2(){
 
 /* ---------- Niveau 3 : calculs générés ---------- */
 const R=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const fmtA=x=>x[2]?(Math.round(x[1]*10)/10).toLocaleString('fr-CH')+' '+x[2]:chf(x[1]);const tolA=x=>x[3]!=null?x[3]:Math.max(1,Math.abs(x[1])*0.002);
 const chf=x=>(Math.round(x*100)/100).toLocaleString('fr-CH',{minimumFractionDigits:2,maximumFractionDigits:2})+' CHF';
 function gen(k){
+ if(k==='imc'||k==='mesures')return gen2(k);
  if(k==='voiture'){const lea=R(150,450,10),ap=R(2000,6000,500),mo=shuffle([36,48,60])[0],km=R(10000,20000,1000),co=R(5,8),px=R(170,200,5)/100,park=R(40,150,10),ass=R(900,1800,50),imp=R(250,600,10),ent=R(400,1200,50);
   const fuel=km/100*co*px/12,an=(ass+imp+ent)/12,tot=lea+ap/mo+park+fuel+an;
   return{q:`Tu prends une voiture en leasing : ${lea} CHF par mois, plus un apport de ${ap} CHF réparti sur la durée du contrat (${mo} mois). Tu roules ${km.toLocaleString('fr-CH')} km par an, la voiture consomme ${co} litres aux 100 km et l'essence coûte ${px.toFixed(2)} CHF le litre. Place de parc ${park} CHF par mois. Par an : assurance ${ass} CHF, impôt (plaques) ${imp} CHF, entretien et pneus ${ent} CHF. Quel est le coût mensuel ?`,
@@ -356,8 +358,19 @@ function gen(k){
    ins:[['Patrimoine net (CHF)',net],['Part de la femme (CHF)',conj],['Part de chaque enfant (CHF)',enf]],
    steps:[`Actifs : ${mai} + ${cpt} + ${vo} = ${chf(act)}`,`Passifs : ${hyp} + ${fun} = ${chf(pas)}`,`Patrimoine net : ${act} − ${pas} = <b>${chf(net)}</b>`,`Sans testament : conjoint ${P.conjointTxt}, enfants ${P.enfantsTxt} → femme <b>${chf(conj)}</b> ; enfants ${chf(net*(1-P.conjoint))} ÷ ${n} = <b>${chf(enf)}</b> chacun`]}}
 }
+function gen2(k){
+ if(k==='imc'){const t=R(150,195)/100,t2=t*t,p=Math.round(R(170,450)/10*t2),v=Math.round(p/t2*10)/10,fr=x=>x.toLocaleString('fr-CH',{minimumFractionDigits:2,maximumFractionDigits:4});
+  const cl=v<18.5?'insuffisance pondérale (maigreur)':v<25?'poids normal':v<30?'surpoids':v<35?'obésité de classe I (modérée)':v<40?'obésité de classe II (sévère)':'obésité de classe III (morbide ou massive)';
+  return{q:`Un patient pèse ${p} kg et mesure ${fr(t)} m (${Math.round(t*100)} cm). Calcule son IMC (arrondi à 0,1).`,
+   ins:[['IMC (kg/m²)',v,'kg/m²',0.15]],steps:['Formule : IMC = poids (kg) ÷ taille² (taille en mètres, multipliée par elle-même)',`Taille au carré : ${fr(t)} × ${fr(t)} = ${fr(t2)}`,`IMC : ${p} ÷ ${fr(t2)} = <b>${v.toLocaleString('fr-CH')} kg/m²</b>`,`Classe OMS : ${cl}`]}}
+ if(k==='mesures'){const n=R(12,30),m=R(6,14),fc=n*4,fr=m*2;
+  const ic=fc>100?'tachycardie (> 100 bpm)':fc<60?'bradycardie (< 60 bpm)':'normale (60 à 100 bpm)',ir=fr>20?'tachypnée (> 20 mvts/min)':'normale (12 à 20 mvts/min)';
+  return{q:`Pouls régulier : tu comptes ${n} pulsations en 15 secondes à l'artère radiale. Ensuite, sans prévenir la patiente, tu comptes ${m} mouvements respiratoires en 30 secondes. Calcule la fréquence cardiaque et la fréquence respiratoire par minute.`,
+   ins:[['Fréquence cardiaque (bpm)',fc,'bpm',0],['Fréquence respiratoire (mvts/min)',fr,'mvts/min',0]],
+   steps:[`Pouls compté 15 secondes : × 4 → ${n} × 4 = <b>${fc} bpm</b> : ${ic}`,`Respiration comptée 30 secondes : × 2 → ${m} × 2 = <b>${fr} mvts/min</b> : ${ir}`,'Si le pouls est irrégulier : le compter pendant 1 minute entière.']}}
+}
 let cSel='voiture',cur3=null;
-const parseNum=s=>{const x=String(s).replace(/['’\s]/g,'').replace(/CHF/i,'').replace(',','.');return x===''?NaN:Number(x)};
+const parseNum=s=>{const x=String(s).replace(/['’\s]/g,'').replace(/CHF|kg\/m2|kg\/m²|bpm|mvts?\/min|[a-zA-Z\/²]/gi,'').replace(',','.');return x===''?NaN:Number(x)};
 function lvl3(){
  if(!HASCALC)return lvl3mem();
  if(!CALCS.some(c=>c[0]===cSel))cSel=CALCS[0][0];
@@ -371,7 +384,7 @@ function lvl3(){
  ${cur3.ins.map((x,i)=>`<p><label>${x[0]} : <input inputmode="decimal" data-i="${i}" style="font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;width:11em"></label> <span class="res" id="r${i}"></span></p>`).join('')}
  <button class="b" id="chk">Corriger</button><div id="sol"></div></section>`;
  V().querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cSel=b.dataset.c;cur3=null;render()});
- document.getElementById('chk').onclick=()=>{let all=true;cur3.ins.forEach((x,i)=>{const v=parseNum(V().querySelector(`input[data-i="${i}"]`).value),ok=Math.abs(v-x[1])<=Math.max(1,Math.abs(x[1])*0.002);const r=document.getElementById('r'+i);r.className='res '+(ok?'ok':'ko');r.textContent=ok?'Juste':'Attendu : '+chf(x[1]);if(!ok)all=false});
+ document.getElementById('chk').onclick=()=>{let all=true;cur3.ins.forEach((x,i)=>{const v=parseNum(V().querySelector(`input[data-i="${i}"]`).value),ok=Math.abs(v-x[1])<=tolA(x);const r=document.getElementById('r'+i);r.className='res '+(ok?'ok':'ko');r.textContent=ok?'Juste':'Attendu : '+fmtA(x);if(!ok)all=false});
   (S.calc[cSel]=S.calc[cSel]||[]).push({ts:Date.now(),ok:all});save();renderNav();document.getElementById('chk').disabled=true;
   document.getElementById('sol').innerHTML=`<h3>Correction pas à pas</h3><ol>${cur3.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p>${all?'Bravo.':'Compare avec tes étapes : où est la différence ?'}</p><button class="b" id="nx">Exercice suivant</button>`;
   document.getElementById('nx').onclick=()=>{cur3=null;render()}};
@@ -416,7 +429,7 @@ function lvl5(){
   const qb=quizBlock(qs,'ex',()=>'',()=>{});qb.querySelector('button.b').style.display='none';document.getElementById('qz').appendChild(qb);
   timerId=setInterval(()=>{left--;const t=document.getElementById('tm');if(t)t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left<=0){clearInterval(timerId);document.getElementById('fin').click()}},1000);
   document.getElementById('fin').onclick=()=>{clearInterval(timerId);qb.querySelector('button.b').click();const qsS=+(qb.querySelector('p b').textContent.match(/(\d+)\//)[1]);qb.querySelector('p').innerHTML=`<b>QCM : ${qsS}/${nQ}</b>`;
-   let cS=0;cs.forEach((c,j)=>{let all=true;c.ins.forEach((x,i)=>{const v=parseNum(V().querySelector(`input[data-c="${j}_${i}"]`).value),ok=Math.abs(v-x[1])<=Math.max(1,Math.abs(x[1])*0.002);const r=document.getElementById(`e${j}_${i}`);r.className='res '+(ok?'ok':'ko');r.textContent=ok?'Juste':'Attendu : '+chf(x[1]);if(!ok)all=false});if(all)cS++;else if(c.k==='succ'&&Math.abs(parseNum(V().querySelector(`input[data-c="${j}_0"]`).value)-c.ins[0][1])<=1)cS+=0.5;document.getElementById('es'+j).innerHTML=`<details><summary>Correction</summary><ol>${c.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`});
+   let cS=0;cs.forEach((c,j)=>{let all=true;c.ins.forEach((x,i)=>{const v=parseNum(V().querySelector(`input[data-c="${j}_${i}"]`).value),ok=Math.abs(v-x[1])<=tolA(x);const r=document.getElementById(`e${j}_${i}`);r.className='res '+(ok?'ok':'ko');r.textContent=ok?'Juste':'Attendu : '+fmtA(x);if(!ok)all=false});if(all)cS++;else if(c.k==='succ'&&Math.abs(parseNum(V().querySelector(`input[data-c="${j}_0"]`).value)-c.ins[0][1])<=1)cS+=0.5;document.getElementById('es'+j).innerHTML=`<details><summary>Correction</summary><ol>${c.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`});
    const s=qsS+cS;S.exam.push({d:today(),ts:Date.now(),s,t:20});save();renderNav();document.getElementById('fin').disabled=true;
    document.getElementById('tot').innerHTML=`<b>Total : ${s}/20</b> (QCM ${qsS}/${nQ}${HASCALC?`, calculs ${cS}/${CALCS.length}`:''}). ${s>=16?'<span class="res ok"><b>Examen blanc réussi : tu es prête pour le test.</b></span>':'Regarde les corrections, révise ces points et repasse-le plus tard.'}`};
  };
